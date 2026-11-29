@@ -6,7 +6,7 @@
 <meta name="description" content="Fully managed cold calling and qualified appointment setting exclusively for marketing agencies."><meta name="theme-color" content="#eaf1e8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css">
-<link rel="stylesheet" href="./fit-form.css">
+<link rel="stylesheet" href="./fit-form.css?v=3">
 </head><body>
 <svg xmlns="http://www.w3.org/2000/svg" class="svg-symbols" aria-hidden="true"><symbol id="clover" viewBox="0 0 48 48"><path fill="currentColor" d="M24 24C20 11 5 6 5 17c0 8 10 10 19 7C11 28 6 43 17 43c8 0 10-10 7-19 4 13 19 18 19 7 0-8-10-10-19-7C37 20 42 5 31 5c-8 0-10 10-7 19Z"/><path d="M24 25c-1 7-3 13-8 19" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol><symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol><symbol id="trend" viewBox="0 0 24 24"><path d="m3 17 7-7 4 4 7-8m-6 0h6v6"/></symbol><symbol id="phone" viewBox="0 0 24 24"><path d="M6 3h4l2 5-3 2c2 3 2 3 5 5l2-3 5 2v4c0 2-2 3-4 3C9 20 4 15 3 7c0-2 1-4 3-4z"/></symbol><symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5m-4 5a8 8 0 0 0 14 4l3-3m0 5v-5h-5"/></symbol><symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4m-8 9 2 2 5-5"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="#main" aria-label="Clover home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#clover"/></svg>clover.</a><nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="#about">About us</a><a href="#how">How it works</a><a href="#benefits">Benefits</a><a href="#features">Services</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="mobilebook" href="https://calendly.com/cloverb2b" target="_blank" rel="noopener">Book a call ↗</a></nav><a class="btn small" href="https://calendly.com/cloverb2b" target="_blank" rel="noopener">Book a call <span class="arrow">↗</span></a><button class="menu" type="button" aria-controls="navlinks" aria-expanded="false">Menu</button></div></header>
@@ -42,7 +42,7 @@
         <span class="fit-kicker"><span class="fit-kicker-mark" aria-hidden="true"></span> Work with Clover</span>
         <h2 id="fit-heading">Check if we're <span class="serif">a good fit.</span></h2>
         <p>Tell us about your marketing agency, your goals and what you're looking for in an outbound partner. We'll review your answers to see how Clover could help.</p>
-        <a class="btn fit-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfXaeWxFmCrQljFKSE2wZ-Z9AfvhgDlzDtycN3kb-H0oE3lMQ/viewform" target="_blank" rel="noopener noreferrer" data-fit-open>Start the questionnaire <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn fit-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfXaeWxFmCrQljFKSE2wZ-Z9AfvhgDlzDtycN3kb-H0oE3lMQ/viewform" target="_blank" rel="noopener noreferrer" data-fit-open>Start the questionnaire <span class="arrow" aria-hidden="true">→</span></a>
         <p class="fit-note">No commitment. This helps us understand your agency before we talk.</p>
       </div>
       <div class="fit-aside">
@@ -64,22 +64,206 @@
   <div class="fit-dialog-layout">
     <header class="fit-dialog-header">
       <div class="fit-dialog-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#clover"/></svg><span>clover.</span></div>
-      <button class="fit-close" type="button" data-fit-close aria-label="Close questionnaire"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <div class="fit-header-right"><span class="fit-header-meta">Agency qualification</span><button class="fit-close" type="button" data-fit-close aria-label="Close questionnaire"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
     </header>
     <div class="fit-dialog-intro">
-      <p class="fit-dialog-label">Agency qualification</p>
-      <h2 id="fit-dialog-title">Check if we're a good fit.</h2>
-      <p id="fit-dialog-description">Complete the questionnaire below. Your answers are submitted through our Google Form for Clover to review.</p>
+      <h2 id="fit-dialog-title">ICP Definition <span class="serif">Questionnaire</span></h2>
+      <p id="fit-dialog-description">We'll use the answers in order to learn more about your business, define your ideal client profile, services you offer, areas you serve, etc...</p>
+      <div class="fit-progress-meta"><span id="fit-progress-label">0 of 23 answered</span><span id="fit-progress-percent">0%</span></div>
+      <progress id="fit-progress" max="23" value="0" aria-label="Questions answered"></progress>
     </div>
-    <div class="fit-frame-shell" aria-busy="true">
-      <div class="fit-frame-loading" role="status"><span class="fit-spinner" aria-hidden="true"></span>Loading questionnaire…</div>
-      <iframe id="fit-frame" title="Clover agency qualification questionnaire" data-src="https://docs.google.com/forms/d/e/1FAIpQLSfXaeWxFmCrQljFKSE2wZ-Z9AfvhgDlzDtycN3kb-H0oE3lMQ/viewform?embedded=true" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
-    </div>
-    <div class="fit-dialog-footer">
-      <span>Having trouble with the questionnaire?</span>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfXaeWxFmCrQljFKSE2wZ-Z9AfvhgDlzDtycN3kb-H0oE3lMQ/viewform" target="_blank" rel="noopener noreferrer">Open the original form ↗</a>
-    </div>
+    <form id="fit-native-form" action="https://docs.google.com/forms/d/e/1FAIpQLSfXaeWxFmCrQljFKSE2wZ-Z9AfvhgDlzDtycN3kb-H0oE3lMQ/formResponse" method="post" target="_blank" rel="noopener noreferrer" novalidate>
+      <input type="hidden" name="fvv" value="1">
+      <input type="hidden" name="pageHistory" value="0">
+      <div class="fit-form-workspace">
+        <nav class="fit-section-nav" aria-label="Questionnaire sections">
+          <p class="fit-overline">Your questionnaire</p>
+          <button type="button" data-fit-jump="0" class="fit-nav-item" aria-current="step"><span class="fit-nav-num">01</span><span class="fit-nav-text">About The Business</span><span class="fit-nav-check" aria-hidden="true"></span></button>
+          <button type="button" data-fit-jump="1" class="fit-nav-item" ><span class="fit-nav-num">02</span><span class="fit-nav-text">Ideal Client Profile</span><span class="fit-nav-check" aria-hidden="true"></span></button>
+          <button type="button" data-fit-jump="2" class="fit-nav-item" ><span class="fit-nav-num">03</span><span class="fit-nav-text">Current Pipeline</span><span class="fit-nav-check" aria-hidden="true"></span></button>
+          <button type="button" data-fit-jump="3" class="fit-nav-item" ><span class="fit-nav-num">04</span><span class="fit-nav-text">LinkedIn Profile</span><span class="fit-nav-check" aria-hidden="true"></span></button>
+          <button type="button" data-fit-jump="4" class="fit-nav-item" ><span class="fit-nav-num">05</span><span class="fit-nav-text">Logistics</span><span class="fit-nav-check" aria-hidden="true"></span></button>
+          <button type="button" data-fit-jump="5" class="fit-nav-item"><span class="fit-nav-num">06</span><span class="fit-nav-text">Review &amp; submit</span><span class="fit-nav-check" aria-hidden="true"></span></button>
+          <p class="fit-nav-note">Your answers stay in this form while this page is open.</p>
+        </nav>
+        <div class="fit-form-scroll" id="fit-form-scroll">
+        <section class="fit-page" data-fit-page="0"  aria-labelledby="fit-step-0">
+          <div class="fit-page-head">
+            <p class="fit-overline">Section 1 of 5</p>
+            <h3 id="fit-step-0" tabindex="-1">About The Business</h3>
+            <p>6 required questions</p>
+          </div>
+          <div class="fit-fields">
+            <div class="fit-field">
+              <label for="fit-q1661276563"><span class="fit-question-number">01.</span><span>What is your company name and website? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q1661276563" name="entry.1661276563" type="text" required placeholder="Your answer" aria-describedby="fit-error-1661276563" autocomplete="off">
+              <p id="fit-error-1661276563" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q1470973387"><span class="fit-question-number">02.</span><span>What services do you offer? (be specific) <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q1470973387" name="entry.1470973387" type="text" required placeholder="Your answer" aria-describedby="fit-error-1470973387" autocomplete="off">
+              <p id="fit-error-1470973387" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q1733938570"><span class="fit-question-number">03.</span><span>How long have you been operating? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q1733938570" name="entry.1733938570" type="text" required placeholder="Your answer" aria-describedby="fit-error-1733938570" autocomplete="off">
+              <p id="fit-error-1733938570" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q1424452924"><span class="fit-question-number">04.</span><span>What countries/regions do you serve? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q1424452924" name="entry.1424452924" type="text" required placeholder="Your answer" aria-describedby="fit-error-1424452924" autocomplete="off">
+              <p id="fit-error-1424452924" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q1462368109"><span class="fit-question-number">05.</span><span>What is your average project value? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q1462368109" name="entry.1462368109" type="text" required placeholder="Your answer" aria-describedby="fit-error-1462368109" autocomplete="off">
+              <p id="fit-error-1462368109" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q1376978602"><span class="fit-question-number">06.</span><span>How many new clients are you looking to add per month? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q1376978602" name="entry.1376978602" type="text" required placeholder="Your answer" aria-describedby="fit-error-1376978602" autocomplete="off">
+              <p id="fit-error-1376978602" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+          </div>
+        </section>
+        <section class="fit-page" data-fit-page="1" hidden aria-labelledby="fit-step-1">
+          <div class="fit-page-head">
+            <p class="fit-overline">Section 2 of 5</p>
+            <h3 id="fit-step-1" tabindex="-1">Ideal Client Profile</h3>
+            <p>6 required questions</p>
+          </div>
+          <div class="fit-fields">
+            <div class="fit-field">
+              <label for="fit-q1441582626"><span class="fit-question-number">07.</span><span>What industries do your best clients come from? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q1441582626" name="entry.1441582626" type="text" required placeholder="Your answer" aria-describedby="fit-error-1441582626" autocomplete="off">
+              <p id="fit-error-1441582626" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q941071268"><span class="fit-question-number">08.</span><span>What size companies do you work best with? (employees or revenue) <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q941071268" name="entry.941071268" type="text" required placeholder="Your answer" aria-describedby="fit-error-941071268" autocomplete="off">
+              <p id="fit-error-941071268" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q33037493"><span class="fit-question-number">09.</span><span>What job titles are your main decision makers? (CEO, CTO, Marketing Director etc) <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q33037493" name="entry.33037493" type="text" required placeholder="Your answer" aria-describedby="fit-error-33037493" autocomplete="off">
+              <p id="fit-error-33037493" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q1992783835"><span class="fit-question-number">10.</span><span>What problems do your best clients usually come to you with? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q1992783835" name="entry.1992783835" type="text" required placeholder="Your answer" aria-describedby="fit-error-1992783835" autocomplete="off">
+              <p id="fit-error-1992783835" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q1634403193"><span class="fit-question-number">11.</span><span>What makes a client a bad fit for you? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q1634403193" name="entry.1634403193" type="text" required placeholder="Your answer" aria-describedby="fit-error-1634403193" autocomplete="off">
+              <p id="fit-error-1634403193" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q192792860"><span class="fit-question-number">12.</span><span>Describe your best ever client in 2-3 sentences. <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q192792860" name="entry.192792860" type="text" required placeholder="Your answer" aria-describedby="fit-error-192792860" autocomplete="off">
+              <p id="fit-error-192792860" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+          </div>
+        </section>
+        <section class="fit-page" data-fit-page="2" hidden aria-labelledby="fit-step-2">
+          <div class="fit-page-head">
+            <p class="fit-overline">Section 3 of 5</p>
+            <h3 id="fit-step-2" tabindex="-1">Current Pipeline</h3>
+            <p>4 required questions</p>
+          </div>
+          <div class="fit-fields">
+            <div class="fit-field">
+              <label for="fit-q1862788799"><span class="fit-question-number">13.</span><span>How are you currently generating new client meetings? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q1862788799" name="entry.1862788799" type="text" required placeholder="Your answer" aria-describedby="fit-error-1862788799" autocomplete="off">
+              <p id="fit-error-1862788799" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q108257408"><span class="fit-question-number">14.</span><span>What's working and what isn't? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q108257408" name="entry.108257408" type="text" required placeholder="Your answer" aria-describedby="fit-error-108257408" autocomplete="off">
+              <p id="fit-error-108257408" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q171830894"><span class="fit-question-number">15.</span><span>Have you tried LinkedIn outreach before? If yes, what happened? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q171830894" name="entry.171830894" type="text" required placeholder="Your answer" aria-describedby="fit-error-171830894" autocomplete="off">
+              <p id="fit-error-171830894" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q1895315842"><span class="fit-question-number">16.</span><span>How many client meetings are you currently booking per month? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q1895315842" name="entry.1895315842" type="text" required placeholder="Your answer" aria-describedby="fit-error-1895315842" autocomplete="off">
+              <p id="fit-error-1895315842" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+          </div>
+        </section>
+        <section class="fit-page" data-fit-page="3" hidden aria-labelledby="fit-step-3">
+          <div class="fit-page-head">
+            <p class="fit-overline">Section 4 of 5</p>
+            <h3 id="fit-step-3" tabindex="-1">LinkedIn Profile</h3>
+            <p>3 required questions</p>
+          </div>
+          <div class="fit-fields">
+            <div class="fit-field">
+              <label for="fit-q281264850"><span class="fit-question-number">17.</span><span>What is the LinkedIn profile URL we will be running the campaign from? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q281264850" name="entry.281264850" type="text" required placeholder="Your answer" aria-describedby="fit-error-281264850" autocomplete="off">
+              <p id="fit-error-281264850" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q1718840261"><span class="fit-question-number">18.</span><span>How active is this profile currently? (posting, connecting, engaging) <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q1718840261" name="entry.1718840261" type="text" required placeholder="Your answer" aria-describedby="fit-error-1718840261" autocomplete="off">
+              <p id="fit-error-1718840261" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q35009377"><span class="fit-question-number">19.</span><span>What does the headline on this profile currently say? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q35009377" name="entry.35009377" type="text" required placeholder="Your answer" aria-describedby="fit-error-35009377" autocomplete="off">
+              <p id="fit-error-35009377" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+          </div>
+        </section>
+        <section class="fit-page" data-fit-page="4" hidden aria-labelledby="fit-step-4">
+          <div class="fit-page-head">
+            <p class="fit-overline">Section 5 of 5</p>
+            <h3 id="fit-step-4" tabindex="-1">Logistics</h3>
+            <p>4 required questions</p>
+          </div>
+          <div class="fit-fields">
+            <div class="fit-field">
+              <label for="fit-q1126301656"><span class="fit-question-number">20.</span><span>What does your calendar availability look like for taking calls? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q1126301656" name="entry.1126301656" type="text" required placeholder="Your answer" aria-describedby="fit-error-1126301656" autocomplete="off">
+              <p id="fit-error-1126301656" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q1300099058"><span class="fit-question-number">21.</span><span>What is your Calendly or booking link? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q1300099058" name="entry.1300099058" type="text" required placeholder="Your answer" aria-describedby="fit-error-1300099058" autocomplete="off">
+              <p id="fit-error-1300099058" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q680311335"><span class="fit-question-number">22.</span><span>Who is the main point of contact on your side? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q680311335" name="entry.680311335" type="text" required placeholder="Your answer" aria-describedby="fit-error-680311335" autocomplete="off">
+              <p id="fit-error-680311335" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+            <div class="fit-field">
+              <label for="fit-q1746917679"><span class="fit-question-number">23.</span><span>How do you prefer to communicate (email, WhatsApp, Slack)? <span class="fit-required" aria-label="required">*</span></span></label>
+              <input id="fit-q1746917679" name="entry.1746917679" type="text" required placeholder="Your answer" aria-describedby="fit-error-1746917679" autocomplete="off">
+              <p id="fit-error-1746917679" class="fit-field-error" hidden>Please answer this question.</p>
+            </div>
+          </div>
+        </section>
+        <section class="fit-page fit-review" data-fit-page="5" hidden aria-labelledby="fit-step-5">
+          <div class="fit-page-head"><p class="fit-overline">Final step</p><h3 id="fit-step-5" tabindex="-1">Review your answers.</h3><p>Make sure everything looks right before you send your questionnaire.</p></div>
+          <div id="fit-review-list"></div>
+          <div class="fit-submit-notice"><strong>Where your answers go</strong><p>When you submit, Google Forms processes your answers and opens its confirmation in a new tab. Please check that it says your response has been recorded.</p></div>
+          <div class="fit-submit-status" id="fit-submit-status" role="status" hidden></div>
+          <button class="fit-quiet" type="button" id="fit-retry" hidden>Try submitting again</button>
+        </section>
+        </div>
+      </div>
+      <div id="fit-validation" class="fit-validation" role="alert" hidden></div>
+      <footer class="fit-dialog-actions">
+        <button type="button" class="fit-quiet fit-clear" id="fit-clear">Clear form</button>
+        <div class="fit-action-buttons"><button type="button" class="btn secondary" id="fit-back" disabled>Back</button><button type="button" class="btn" id="fit-next">Continue <span aria-hidden="true">→</span></button><button type="submit" class="btn" id="fit-submit" hidden>Submit questionnaire <span aria-hidden="true">↗</span></button></div>
+      </footer>
+    </form>
+    <div class="fit-dialog-footer"><span>All 23 questions are required.</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSfXaeWxFmCrQljFKSE2wZ-Z9AfvhgDlzDtycN3kb-H0oE3lMQ/viewform" target="_blank" rel="noopener noreferrer">Open original form ↗</a></div>
   </div>
 </dialog>
 <script src="./script.js"></script>
-<script src="./fit-form.js"></script></body></html>
+<script src="./fit-form.js?v=3"></script></body></html>

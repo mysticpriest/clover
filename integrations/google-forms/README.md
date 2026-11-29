@@ -1,20 +1,29 @@
-# Clover qualification form: setup and email delivery
+# Clover — native ICP questionnaire
 
-The landing page opens the original Google Form inside a Clover-branded dialog.
-The questions, required fields, branching, validation and submission confirmation remain controlled by that form. No duplicate question set is invented.
+The Clover popup now renders all 23 required short-answer questions extracted from the supplied saved Google Forms HTML, in their original order and five named groups. The Google Form itself remains the response store. Only the question text, public entry IDs and public form action are used; no session values, account details, tokens or private metadata from the saved HTML are included.
 
-Original form: https://docs.google.com/forms/d/e/1FAIpQLSfXaeWxFmCrQljFKSE2wZ-Z9AfvhgDlzDtycN3kb-H0oE3lMQ/viewform
+## Respondent experience
+- Open the questionnaire from the Clover landing page.
+- Complete the five sections, with required-field validation and progress tracking.
+- Review or edit all answers before submitting.
+- Submit the form. A normal browser POST to the original Google Forms formResponse action opens Google's actual confirmation in a separate tab. Clover never displays a fabricated success state.
+- If confirmation is not shown, the answers remain in memory while the page is open. Retry only after checking that a response was not recorded. Clear form explicitly resets all fields.
 
-## Activate full-answer email notifications
-1. Open the original Google Form **as its owner/editor**. Ensure respondents can access the published form without unwanted sign-in requirements. File upload fields and restricted forms may require sign-in.
-2. From the form editor, open Apps Script (More menu / Script editor or Extensions, depending on the interface).
-3. Paste the contents of `fit-notifications.gs` into the form-bound script project and save.
-4. In Apps Script Project Settings > Script Properties, add `FIT_NOTIFICATION_EMAIL` with your team's real recipient address (or comma-separated team addresses). Never commit private recipients or credentials to GitHub.
-5. Select and run `installFitNotifications` once. Approve Google's requested Forms, trigger and Mail permissions. Only one designated owner should install the trigger to prevent duplicate notifications.
-6. Submit a test response from the public site. Verify the real Google Forms confirmation, the response in the Responses tab, and the full-answer email in the chosen inbox. Check spam and Apps Script Executions if needed.
+The source form does not contain a separate respondent email field, and the native copy does not invent one. The LinkedIn questions are retained verbatim.
 
-The script uses an installable Google Forms submit trigger and emails the submitted question titles and answers, with grid row labels and collected respondent email when available. The original form stores responses even if email delivery fails. MailApp quotas, permissions and delivery apply. No automatic retries are configured. The recipient address must be configured and the trigger authorized before email delivery works.
+## Backend and email setup
 
-GitHub Pages is static; this setup intentionally does not put email credentials in browser JavaScript. The current form is embedded, not a native recreation of Google's fields. To build a completely custom native questionnaire later, provide the original form's exact question text, options, required fields, and branching (or saved HTML), and select a verified submission backend.
+Public Google form: https://docs.google.com/forms/d/e/1FAIpQLSfXaeWxFmCrQljFKSE2wZ-Z9AfvhgDlzDtycN3kb-H0oE3lMQ/viewform
 
-Do not publish actual answers, response spreadsheets, or recipient configuration in this public repository.
+Google Forms does not offer an official public API for arbitrary third-party respondent submissions. The native frontend uses the original saved form's HTML POST action and public entry names (an undocumented integration). This may stop working if Google changes its behavior, or if the form is private, restricts responses, requires sign-in, changes its questions, or stops accepting submissions. The original form remains linked as a fallback. Verify a real submission before using this in production; do not infer success from an iframe load or opaque fetch.
+
+To activate full-answer email delivery:
+1. Open the original Google Form as an owner/editor, and verify it is published and accepting responses from the intended audience.
+2. Open its Apps Script project and paste `fit-notifications.gs` into the form-bound project.
+3. In Apps Script Project Settings > Script Properties, set `FIT_NOTIFICATION_EMAIL` to the real team email address (or comma-separated addresses). Keep recipients and credentials outside this public repository.
+4. Run `installFitNotifications` once as the designated owner and authorize the requested permissions. Avoid installing duplicate triggers under multiple accounts.
+5. Submit a clearly identified test response from Clover. Check the actual Google confirmation, the Google Forms Responses tab, and the email inbox. Confirm every one of the 23 answers is present. Check spam and Apps Script Executions if needed.
+
+No email recipient has been supplied or configured yet. The trigger requires authorization and is subject to Google's mail quotas. Recorded responses remain in Google Forms even if email delivery fails. Never publish response data, credentials or private recipient configuration in this public repo.
+
+For a fully native server-confirmed receipt without Google's final confirmation tab, implement and deploy an authenticated/abuse-protected submission service (or an Apps Script web app using FormApp) and explicitly handle validated writes and delivery. GitHub Pages is a static host and cannot itself run server-side mail code.
