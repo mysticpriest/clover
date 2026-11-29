@@ -5,3 +5,121 @@
 
 /* Hidden SVG symbol definitions */
 .svg-symbols{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ==========================================================
+   Ambient motion — decorative, low-contrast and non-interactive
+   ========================================================== */
+.hero, #benefits, #features, #pricing, .closing {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* A fine architectural grid, fading out towards the edges. */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -48px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.032) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 65% 48% at 50% 25%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(ellipse 65% 48% at 50% 25%, #000 0%, transparent 100%);
+  animation: clover-grid-drift 36s ease-in-out infinite alternate;
+}
+
+/* Slow pools of light, restricted to the background of the hero. */
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 120%;
+  height: min(750px, 100%);
+  left: -10%;
+  top: -18%;
+  background:
+    radial-gradient(ellipse at 24% 44%, rgba(26,255,117,.065), transparent 38%),
+    radial-gradient(ellipse at 77% 37%, rgba(98,20,217,.11), transparent 39%);
+  animation: clover-light-drift 25s ease-in-out infinite alternate;
+}
+
+/* Each featured section has a distinct, almost imperceptible light field. */
+#benefits::before, #features::before, #pricing::before, .closing::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -12%;
+  background: radial-gradient(ellipse at 18% 54%, rgba(26,255,117,.045), transparent 37%);
+  animation: clover-section-drift 32s ease-in-out infinite alternate;
+}
+#features::before {
+  background: radial-gradient(ellipse at 84% 30%, rgba(98,20,217,.075), transparent 38%);
+  animation-delay: -12s;
+}
+#pricing::before {
+  background: radial-gradient(ellipse at 18% 62%, rgba(98,20,217,.06), transparent 37%);
+  animation-delay: -6s;
+}
+.closing::before {
+  background: radial-gradient(ellipse at 50% 88%, rgba(26,255,117,.07), transparent 46%);
+  animation-delay: -18s;
+}
+
+/* A barely visible point field, confined to the closing call to action. */
+.closing::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -32px;
+  background-image: radial-gradient(circle, rgba(146,228,176,.16) .7px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 100%, #000, transparent 67%);
+  mask-image: radial-gradient(ellipse at 50% 100%, #000, transparent 67%);
+  animation: clover-point-drift 30s ease-in-out infinite alternate;
+}
+
+@keyframes clover-grid-drift {
+  from { transform: translate3d(-12px,-8px,0); }
+  to   { transform: translate3d(12px,10px,0); }
+}
+@keyframes clover-light-drift {
+  from { transform: translate3d(-2%,0,0) scale(1); opacity: .72; }
+  to   { transform: translate3d(2%,3%,0) scale(1.06); opacity: 1; }
+}
+@keyframes clover-section-drift {
+  from { transform: translate3d(-2%,-1%,0); opacity: .66; }
+  to   { transform: translate3d(3%,2%,0); opacity: 1; }
+}
+@keyframes clover-point-drift {
+  from { transform: translate3d(0,0,0); opacity: .55; }
+  to   { transform: translate3d(8px,-12px,0); opacity: .8; }
+}
+
+/* Only animate visible sections when the observer is available.
+   Hidden tabs pause all new decorative motion as well. */
+.ambient-managed :is(.hero,#benefits,#features,#pricing,.closing):not(.ambient-visible)::before,
+.ambient-managed :is(.hero,#benefits,#features,#pricing,.closing):not(.ambient-visible)::after,
+.ambient-paused :is(.hero,#benefits,#features,#pricing,.closing)::before,
+.ambient-paused :is(.hero,#benefits,#features,#pricing,.closing)::after {
+  animation-play-state: paused;
+}
+
+@media (max-width: 700px) {
+  .hero::before { background-size: 48px 48px; opacity: .65; }
+  .hero::after { width: 140%; left: -20%; top: -9%; opacity: .65; }
+  #benefits::before, #features::before, #pricing::before { opacity: .65; }
+  .closing::after { background-size: 42px 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .hero::after, #benefits::before, #features::before,
+  #pricing::before, .closing::before, .closing::after {
+    animation: none !important;
+    transform: none !important;
+  }
+}
