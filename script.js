@@ -1,40 +1,35 @@
-(()=>{const menu=document.querySelector('.menu'),nav=document.querySelector('#navlinks');function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'}menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close':'Menu'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus()}});window.addEventListener('resize',()=>{if(innerWidth>700)closeMenu()});document.querySelector('#year').textContent=new Date().getFullYear();if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));document.documentElement.classList.add('enhanced')}})();
-
-/* Ambient background lifecycle: avoid running decorative animations offscreen. */
+/* Navigation enhancement; the page and FAQ remain usable without animation scripts. */
 (() => {
-  const root = document.documentElement;
-  const sections = document.querySelectorAll('.hero, #benefits, #features, #pricing, .closing');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let observer = null;
+  const menu = document.querySelector('.menu');
+  const nav = document.querySelector('#navlinks');
+  const mobile = window.matchMedia('(max-width: 760px)');
 
-  const syncVisibility = () => {
-    root.classList.toggle('ambient-paused', document.hidden || reducedMotion.matches);
-  };
-
-  const configure = () => {
-    if (observer) {
-      observer.disconnect();
-      observer = null;
-    }
-    root.classList.remove('ambient-managed');
-    sections.forEach(section => section.classList.remove('ambient-visible'));
-    syncVisibility();
-    if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
-
-    observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        entry.target.classList.toggle('ambient-visible', entry.isIntersecting);
-      });
-    }, { rootMargin: '80px 0px', threshold: 0 });
-    sections.forEach(section => observer.observe(section));
-    root.classList.add('ambient-managed');
-  };
-
-  document.addEventListener('visibilitychange', syncVisibility);
-  if (typeof reducedMotion.addEventListener === 'function') {
-    reducedMotion.addEventListener('change', configure);
-  } else if (typeof reducedMotion.addListener === 'function') {
-    reducedMotion.addListener(configure);
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.innerHTML = open
+      ? 'Close <span aria-hidden="true">−</span>'
+      : 'Menu <span aria-hidden="true">+</span>';
   }
-  configure();
+  if (menu && nav) {
+    menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a') && mobile.matches) setMenu(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menu.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (menu.getAttribute('aria-expanded') === 'true' &&
+          !nav.contains(event.target) && !menu.contains(event.target)) setMenu(false);
+    });
+    const onResize = () => { if (!mobile.matches) setMenu(false); };
+    if (mobile.addEventListener) mobile.addEventListener('change', onResize);
+    else if (mobile.addListener) mobile.addListener(onResize);
+  }
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
 })();
