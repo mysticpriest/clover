@@ -279,3 +279,25 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: #3
 @media(prefers-reduced-motion:reduce){
   .nav>.book-call-nudge { animation:none!important; }
 }
+
+/* Typography micro-interaction: whole words keep their normal line-break behavior.
+   Each glyph gets a small, staggered lift without moving surrounding content. */
+.heading-pop-word{display:inline-block;white-space:nowrap;vertical-align:baseline}
+.heading-pop-letter{display:inline-block;vertical-align:baseline;transform-origin:50% 70%;transition:transform .24s cubic-bezier(.2,.8,.2,1);font:inherit;color:inherit;letter-spacing:inherit}
+@keyframes clover-letter-pop{
+  0%,100%{transform:translateY(0) scale(1)}
+  45%{transform:translateY(-.045em) scale(1.085)}
+  72%{transform:translateY(.008em) scale(.99)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  [data-heading-pop]:hover .heading-pop-letter{
+    animation:clover-letter-pop .43s cubic-bezier(.25,.7,.3,1) var(--pop-delay,0ms) both;
+  }
+  [data-heading-pop] .heading-pop-letter:hover{
+    /* Individual hover takes over after the entrance wave. */
+    transform:translateY(-.035em) scale(1.055);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+ .heading-pop-letter{animation:none!important;transition:none!important;transform:none!important}
+}

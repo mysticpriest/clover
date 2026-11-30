@@ -79,3 +79,14 @@
 @media(max-width:500px){.cc-launch{min-height:51px;padding:4px 10px 4px 4px}.cc-launch-avatar{width:41px;height:41px}.cc-launch-text{min-width:77px}.cc-launch-text strong{font-size:13px}.cc-launch-text small{font-size:10px}.cc-panel{bottom:62px;width:calc(100vw - 24px);height:min(580px,calc(100dvh - 91px))}.cc-teaser{max-width:185px;font-size:11px}.cc-header-avatar{width:41px;height:41px}}
 @media(max-height:420px){.cc-teaser{display:none}.cc-panel{height:calc(100dvh - 90px)}.cc-conversation-label{display:none}.cc-header{padding-block:9px}.cc-disclaimer{padding-block:4px}.cc-suggestions{padding-block:5px}}
 @media(prefers-reduced-motion:reduce){.cc-teaser,.cc-row,.cc-typing span{animation:none!important}.cc-launch{transition:none}}
+
+/* Same five-second gentle booking nudge, offset so the two CTAs don't shake together.
+   Never animate the opened chat panel or move the controls while being used. */
+@media(prefers-reduced-motion:no-preference){
+ .cc-launch[aria-expanded="false"]{animation:clover-book-nudge 5s ease-in-out 7.5s infinite}
+ .cc-launch[aria-expanded="true"],.cc-launch:hover,.cc-launch:focus-visible,.cc-launch:active,.cc-launch-wrap:hover .cc-launch{animation:none}
+ html.ambient-paused .cc-launch{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){
+ .cc-launch{animation:none!important}
+}
