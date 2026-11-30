@@ -44,3 +44,6 @@
 @media(max-width:700px){.founder-name{font-size:clamp(23px,6vw,34px)}.founder-nameplate{width:94%;min-height:48px}.founder-role{font-size:8px}}
 @media(max-width:350px){.founder-name{font-size:21px}.founder-hotspot{padding-inline:3px}.founder-nameplate{width:100%;min-height:44px}.founder-role{letter-spacing:.08em}}
 @media(prefers-reduced-motion:reduce){.founders-portrait,.founders-spotlight,.founders-shade,.founder-nameplate{transition:none!important}}
+
+/* Keep the interactive names, without decorative dot icons or the redundant caption. */
+.founders-photo .founders-interaction-caption{justify-content:flex-end;padding-top:9px}

@@ -256,3 +256,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: #3
   .founders-photo { max-width: 480px; margin-inline: auto; width: 100%; }
   .founders-copy h2 { font-size: clamp(44px, 9vw, 60px); }
 }
+
+/* Clean visual treatment: remove decorative orbital lights and point texture. */
+.orbit::after,.closing::after{content:none!important;display:none!important}
+.hero .eyebrow{border:0;background:transparent;padding:0;box-shadow:none}
+.visualtop span:last-child{display:block}
