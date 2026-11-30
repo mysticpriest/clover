@@ -261,3 +261,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: #3
 .orbit::after,.closing::after{content:none!important;display:none!important}
 .hero .eyebrow{border:0;background:transparent;padding:0;box-shadow:none}
 .visualtop span:last-child{display:block}
+
+/* A brief, understated nudge every five seconds on the primary navigation CTA. */
+@keyframes clover-book-nudge {
+  0%, 12%, 100% { transform:translateX(0) rotate(0deg); background-color:#285b3a; }
+  2% { transform:translateX(-1.5px) rotate(-.8deg); background-color:#39794b; }
+  4% { transform:translateX(1.5px) rotate(.8deg); background-color:#39794b; }
+  6% { transform:translateX(-1px) rotate(-.5deg); background-color:#39794b; }
+  8% { transform:translateX(.8px) rotate(.3deg); background-color:#39794b; }
+  10% { transform:translateX(0) rotate(0deg); background-color:#326b43; }
+}
+@media(prefers-reduced-motion:no-preference){
+  .nav>.book-call-nudge { animation:clover-book-nudge 5s ease-in-out 5s infinite; }
+  .nav>.book-call-nudge:hover,.nav>.book-call-nudge:focus-visible,.nav>.book-call-nudge:active { animation:none; }
+  html.ambient-paused .nav>.book-call-nudge { animation-play-state:paused; }
+}
+@media(prefers-reduced-motion:reduce){
+  .nav>.book-call-nudge { animation:none!important; }
+}

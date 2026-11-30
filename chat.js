@@ -91,6 +91,6 @@ form.addEventListener('submit',event=>{event.preventDefault();ask(input.value);}
 input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();ask(input.value);}});
 input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,84)+'px';});
 suggestions.forEach(b=>b.addEventListener('click',()=>ask(b.dataset.ccQuestion)));
-if(endpoint){mode.textContent='Automated · AI-powered assistant';disclaimer.textContent='AI assistant, not Steven personally. Messages go to our AI service and may contain errors. Do not share sensitive information.';}
+if(endpoint){mode.textContent='Steven Bot · AI-powered assistant';disclaimer.textContent='AI assistant, not Steven personally. Messages go to our AI service and may contain errors. Do not share sensitive information.';}
 welcome();
 })();
