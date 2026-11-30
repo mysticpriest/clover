@@ -1,0 +1,20 @@
+-- Run only in a dedicated Clover Supabase project. No public client records or sample rows.
+begin;
+create table public.clover_workspaces(id uuid primary key default gen_random_uuid(),company text not null,campaign text not null,target integer not null check(target>=0));
+create table public.clover_members(user_id uuid primary key references auth.users(id) on delete cascade,workspace_id uuid not null references public.clover_workspaces(id) on delete cascade);
+create table public.clover_daily(workspace_id uuid not null references public.clover_workspaces(id) on delete cascade,day date not null,calls integer not null check(calls>=0),conversations integer not null check(conversations>=0 and conversations<=calls),booked integer not null check(booked>=0),primary key(workspace_id,day));
+create table public.clover_appointments(id uuid primary key default gen_random_uuid(),workspace_id uuid not null references public.clover_workspaces(id) on delete cascade,company text not null,contact text not null,scheduled_at timestamptz not null,status text not null check(status in ('Booked','Completed','Cancelled','No show')),notes text not null default '');
+create table public.clover_updates(id uuid primary key default gen_random_uuid(),workspace_id uuid not null references public.clover_workspaces(id) on delete cascade,created_at timestamptz not null default now(),title text not null,body text not null);
+alter table public.clover_members enable row level security;
+alter table public.clover_workspaces enable row level security;
+alter table public.clover_daily enable row level security;
+alter table public.clover_appointments enable row level security;
+alter table public.clover_updates enable row level security;
+revoke all on public.clover_members,public.clover_workspaces,public.clover_daily,public.clover_appointments,public.clover_updates from anon,authenticated;
+grant select on public.clover_members,public.clover_workspaces,public.clover_daily,public.clover_appointments,public.clover_updates to authenticated;
+create policy own_membership on public.clover_members for select to authenticated using(user_id=(select auth.uid()));
+create policy own_workspace on public.clover_workspaces for select to authenticated using(id in(select workspace_id from public.clover_members where user_id=(select auth.uid())));
+create policy own_daily on public.clover_daily for select to authenticated using(workspace_id in(select workspace_id from public.clover_members where user_id=(select auth.uid())));
+create policy own_appointments on public.clover_appointments for select to authenticated using(workspace_id in(select workspace_id from public.clover_members where user_id=(select auth.uid())));
+create policy own_updates on public.clover_updates for select to authenticated using(workspace_id in(select workspace_id from public.clover_members where user_id=(select auth.uid())));
+commit;

@@ -1,0 +1,8 @@
+# Clover Client Portal
+The public demo at /portal/ contains fictional data only. The private sign-in form remains hidden until a Supabase URL and publishable key are configured. This is a read-only client portal, not an admin interface. No real data is stored in GitHub or browser local storage.
+## Provisioning
+1. Create a dedicated Supabase project, review its billing and region, and run schema.sql once in its SQL editor.
+2. Disable public signups; provision client users in Supabase Auth. Create workspace records and assign each user exactly one workspace via clover_members. Staff manage data using authorized Supabase dashboard access. Do not grant clients write access.
+3. Before activating, test with two different client accounts, an unassigned account and an anonymous request. Verify that clients can only select their own workspace, cannot select other clients' data or write records, and unauthenticated users cannot read any client rows. Review security advisor, Auth settings, token expiry, password reset and deletion policies.
+4. Add only the project HTTPS URL and sb_publishable_ key to portal/config.js. Never commit a service-role or secret key. Bump config asset version when changed. Test sign-in, expiry, logout, filtering, data refresh and export. Sessions are held in memory and require sign-in again on page reload.
+5. Populate only authorized real client data in Supabase. This version supports a single workspace per user and displays up to 366 daily rows, 1000 appointments and 100 updates. It does not implement automatic dialing integrations, CRM synchronization, staff editing UI or password recovery. Reports show stored activity, not promises of performance.
