@@ -22,7 +22,6 @@
     });
     const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
     if(!nodes.length)return;
-    let index=0;
     nodes.forEach(node=>{
       const fragment=document.createDocumentFragment();
       for(const part of node.nodeValue.split(/(\s+)/u)){
@@ -31,8 +30,8 @@
         const word=document.createElement('span');word.className='heading-pop-word';
         for(const char of graphemes(part)){
           const letter=document.createElement('span');letter.className='heading-pop-letter';
-          letter.style.setProperty('--pop-delay',Math.min(index++*17,320)+'ms');
-          letter.textContent=char;word.append(letter);
+          const glyph=document.createElement('span');glyph.className='heading-pop-glyph';
+          glyph.textContent=char;letter.append(glyph);word.append(letter);
         }
         fragment.append(word);
       }
