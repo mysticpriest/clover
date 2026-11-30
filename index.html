@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="./fit-form.css?v=4">
 <link rel="stylesheet" href="./pricing.css?v=2">
 <link rel="stylesheet" href="./founders.css?v=2">
+<link rel="stylesheet" href="./chat.css?v=1">
 </head><body>
 <svg xmlns="http://www.w3.org/2000/svg" class="svg-symbols" aria-hidden="true"><symbol id="clover" viewBox="0 0 48 48"><path fill="currentColor" d="M24 24C20 11 5 6 5 17c0 8 10 10 19 7C11 28 6 43 17 43c8 0 10-10 7-19 4 13 19 18 19 7 0-8-10-10-19-7C37 20 42 5 31 5c-8 0-10 10-7 19Z"/><path d="M24 25c-1 7-3 13-8 19" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol><symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol><symbol id="trend" viewBox="0 0 24 24"><path d="m3 17 7-7 4 4 7-8m-6 0h6v6"/></symbol><symbol id="phone" viewBox="0 0 24 24"><path d="M6 3h4l2 5-3 2c2 3 2 3 5 5l2-3 5 2v4c0 2-2 3-4 3C9 20 4 15 3 7c0-2 1-4 3-4z"/></symbol><symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5m-4 5a8 8 0 0 0 14 4l3-3m0 5v-5h-5"/></symbol><symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4m-8 9 2 2 5-5"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="#main" aria-label="Clover home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#clover"/></svg>clover.</a><nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="#about">About us</a><a href="#how">How it works</a><a href="#benefits">Benefits</a><a href="#features">Services</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="mobilebook" href="https://calendly.com/cloverb2b" target="_blank" rel="noopener">Book a call ↗</a></nav><a class="btn small" href="https://calendly.com/cloverb2b" target="_blank" rel="noopener">Book a call <span class="arrow">↗</span></a><button class="menu" type="button" aria-controls="navlinks" aria-expanded="false">Menu</button></div></header>
@@ -368,7 +369,26 @@
     <div class="fit-dialog-footer"><span>All 23 questions are required.</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSfXaeWxFmCrQljFKSE2wZ-Z9AfvhgDlzDtycN3kb-H0oE3lMQ/viewform" target="_blank" rel="noopener noreferrer">Open original form ↗</a></div>
   </div>
 </dialog>
+
+<aside id="clover-chat" class="clover-chat" aria-label="Clover assistant">
+  <button id="clover-chat-launch" class="cc-launch" type="button" aria-expanded="false" aria-controls="clover-chat-panel">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a7.8 7.8 0 0 1-8 7.5H5l1.7-4A7 7 0 0 1 4 11.5 7.8 7.8 0 0 1 12 4a7.8 7.8 0 0 1 8 7.5Z"/><path d="M8 10h8m-8 4h5"/></svg><span>Chat with Clover</span>
+  </button>
+  <section id="clover-chat-panel" class="cc-panel" aria-labelledby="cc-title" hidden>
+    <div class="cc-header"><div><h2 id="cc-title">Clover assistant</h2><p id="cc-mode">Website guide</p></div><div class="cc-header-actions"><button type="button" id="cc-reset" aria-label="Start a new conversation" title="New conversation">Reset</button><button type="button" id="cc-close" aria-label="Close chat">×</button></div></div>
+    <div id="cc-messages" class="cc-messages" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions text"></div>
+    <div class="cc-suggestions" aria-label="Suggested questions">
+      <button type="button" data-cc-question="How much does it cost?">Pricing</button>
+      <button type="button" data-cc-question="How does Clover work?">How it works</button>
+      <button type="button" data-cc-question="Are we a good fit?">Are we a good fit?</button>
+    </div>
+    <form id="cc-form" class="cc-form"><label class="cc-sr" for="cc-input">Your message</label><textarea id="cc-input" rows="1" maxlength="800" placeholder="Ask us a question…" required></textarea><button id="cc-send" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></form>
+    <p class="cc-disclaimer" id="cc-disclaimer">Automated website guide. Please don't share sensitive information.</p>
+  </section>
+</aside>
 <script src="./script.js"></script>
 <script src="./fit-form.js?v=3"></script>
 <script src="./pricing.js?v=1"></script>
-<script src="./founders.js?v=1"></script></body></html>
+<script src="./founders.js?v=1"></script>
+<script src="./chat-config.js?v=1"></script>
+<script src="./chat.js?v=1"></script></body></html>
