@@ -293,3 +293,87 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: #3
 @media(prefers-reduced-motion:reduce){
   .heading-pop-glyph{transition:none!important;transform:none!important}
 }
+
+/* Forest-green color study, sampled from the supplied reference (#2F5A3E).
+   Alternate spacious light sections with full-width forest-green bands. */
+:root {
+  --clover-forest:#2f5a3e;
+  --clover-on-forest:#f5f8f0;
+  --clover-forest-muted:#d9e6d7;
+  --clover-forest-accent:#c5e1b4;
+}
+#benefits,#services,.closing {
+  background:var(--clover-forest);
+  color:var(--clover-on-forest);
+  --white:var(--clover-on-forest);
+  --muted:var(--clover-forest-muted);
+  --green:var(--clover-forest-accent);
+  --line:#ffffff29;
+  border-color:transparent;
+}
+#benefits::before,.closing::before {
+  content:none;
+  animation:none;
+}
+#benefits h2,#services h2,.closing h2,
+#benefits .benefit h3 {
+  color:var(--clover-on-forest);
+}
+#benefits .serif,#services .serif,.closing .serif {
+  color:var(--clover-forest-accent);
+}
+#benefits p,#services p,.closing p {
+  color:var(--clover-forest-muted);
+}
+#benefits .eyebrow,#services .eyebrow {
+  color:#e0eddb;
+  background:transparent;
+  border-color:#ffffff38;
+}
+#benefits .benefit {
+  background:#39664a;
+  border-color:#ffffff26;
+  box-shadow:none;
+}
+#benefits .benefit .iconbox {
+  background:#ffffff0c;
+  border-color:#ffffff30;
+  color:#d6eccb;
+}
+#benefits .btn,.closing .btn {
+  background:#e3efda;
+  color:#244b32;
+  border-color:transparent;
+}
+#benefits .btn:hover,.closing .btn:hover {
+  background:#f5f8f0;
+  box-shadow:0 6px 18px #152e231f;
+}
+#benefits .btn:focus-visible,.closing .btn:focus-visible {
+  outline-color:#f5f8f0;
+}
+#services .tag {
+  background:#ffffff09;
+  border-color:#ffffff35;
+  color:#edf4e8;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+#services .tag:before {color:#c5e1b4}
+@media(hover:hover) and (pointer:fine) {
+  #services .tag:hover {
+    background:#ffffff17;
+    border-color:#c5e1b4;
+    transform:translateY(-2px);
+  }
+}
+#benefits ::selection,#services ::selection,.closing ::selection {
+  background:#d9ebcc;color:#244b32;
+}
+/* Match the existing campaign illustration to the same brand color. */
+.visual {
+  background:radial-gradient(ellipse at 50% 110%,#477b50,transparent 70%),var(--clover-forest);
+}
+@media(prefers-reduced-motion:reduce){
+  #services .tag {transition:none!important}
+  #services .tag:hover {transform:none}
+}
