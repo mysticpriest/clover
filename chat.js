@@ -5,7 +5,7 @@ const get=id=>document.getElementById(id);
 const launch=get('clover-chat-launch'),panel=get('clover-chat-panel'),messages=get('cc-messages'),form=get('cc-form'),input=get('cc-input'),send=get('cc-send'),mode=get('cc-mode'),disclaimer=get('cc-disclaimer');
 const suggestions=[...root.querySelectorAll('[data-cc-question]')];
 const endpoint=(()=>{try{const u=new URL(window.CLOVER_CHAT_CONFIG?.endpoint||'');return u.protocol==='https:'?u.href:'';}catch{return '';}})();
-const links={pricing:{label:'View pricing',href:'#pricing'},fit:{label:'Check your fit',href:'#fit'},book:{label:'Book a strategy call',href:'https://calendly.com/cloverb2b'},how:{label:'How it works',href:'#how'}};
+const links={pricing:{label:'View pricing',href:'#pricing'},fit:{label:'Check your fit',href:'#fit'},book:{label:'Book a strategy call',href:'https://calendly.com/cloverb2b'},how:{label:'How it works',href:'#how'},email:{label:'Email Clover (both contacts)',href:'mailto:shturevski@gmail.com,lucky@cloverb2b.online'}};
 let history=[],busy=false,controller=null,generation=0;
 const avatarSrc='./assets/images/steven-avatar.webp';
 const teaser=get('cc-teaser');
@@ -21,7 +21,7 @@ function append(role,text,actions=[]){
  const row=makeRow(role);
  const el=document.createElement('div');el.className='cc-message '+(role==='user'?'cc-user':role==='note'?'cc-note':'cc-assistant');
  const content=document.createElement('div');content.className='cc-message-text';content.textContent=text;el.append(content);
- if(actions.length){const actionRow=document.createElement('div');actionRow.className='cc-links';actions.forEach(key=>{const item=links[key];if(!item)return;const link=document.createElement('a');link.href=item.href;link.textContent=item.label;if(key==='book'){link.target='_blank';link.rel='noopener noreferrer';}else link.addEventListener('click',()=>toggle(false));actionRow.append(link);});el.append(actionRow);}
+ if(actions.length){const actionRow=document.createElement('div');actionRow.className='cc-links';actions.forEach(key=>{const item=links[key];if(!item)return;const link=document.createElement('a');link.href=item.href;link.textContent=item.label;if(key==='book'){link.target='_blank';link.rel='noopener noreferrer';}else if(key!=='email')link.addEventListener('click',()=>toggle(false));actionRow.append(link);});el.append(actionRow);}
  if(role==='note')row.append(el);
  else {
   const wrap=document.createElement('div');wrap.className='cc-message-wrap';
@@ -54,10 +54,10 @@ function guide(text){
  if(/qualif|decision.maker|lead quality/.test(q))return ['We agree on qualification criteria before launching, including target businesses, decision-makers and relevant interest in your agency’s services.',['how','book']];
  if(/fit|marketing|seo|ppc|agency|agencies|industry|niche/.test(q))return ['Clover works exclusively with marketing agencies, including SEO, paid media, creative and social media agencies. Our qualification questionnaire helps us understand your needs.',['fit','book']];
  if(/how long|when|launch|start|onboard/.test(q))return ['Launch timing depends on onboarding, target-list preparation and script approval. We’ll discuss a realistic timeline during a strategy call.',['book']];
- if(/book|contact|call me|talk|human|schedule/.test(q))return ['You can book a free strategy call with our team through Calendly, or complete the qualification questionnaire first.',['book','fit']];
+ if(/\b(email|e-mail|contact|support|book|schedule|human)\b|call me|talk/.test(q))return ['You can email our team at shturevski@gmail.com and lucky@cloverb2b.online, or book a free strategy call through Calendly.',['email','book','fit']];
  if(/linkedin/.test(q))return ['Our website describes fully managed cold calling campaigns. Ask the team about any additional outreach channels or requirements.',['book']];
  if(/how|work|service|cold call|outreach|script|report|calendar|team|appointment/.test(q))return ['We define your ideal client, build prospect lists and calling scripts, run cold calling campaigns, qualify interested prospects and book meetings in your calendar. We also provide weekly reporting and optimization.',['how','fit']];
- return ['I’m Steven Bot, an automated website guide. I can help with Clover’s services, pricing, qualification and booking. For anything more specific, our team can help on a strategy call.',['book','fit']];
+ return ['I’m Steven Bot, an automated website guide. I can help with Clover’s services, pricing, qualification and booking. For anything more specific, email our team or book a strategy call.',['email','book','fit']];
 }
 async function ask(text){
  text=text.trim().slice(0,800);if(!text||busy)return;
