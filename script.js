@@ -38,3 +38,6 @@
   }
   configure();
 })();
+
+/* Close the navigation dropdown after selection, outside clicks or Escape. */
+(()=>{const menu=document.querySelector('.clover-mega');if(!menu)return;const summary=menu.querySelector('summary');menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.open=false;}));document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;if(!document.querySelector('.navlinks').classList.contains('open')&&innerWidth<=700)return;summary.focus();}});})();
