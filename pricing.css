@@ -43,7 +43,7 @@
 .campaign-result::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 90% 0%,#63996855,transparent 65%);opacity:.8;transition:opacity .3s}
 .campaign-result.is-adjusting::before{opacity:1}
 .campaign-result-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:20px;border-bottom:1px solid #ffffff25;color:#d5e7d2;font-size:12px;font-weight:500}
-.campaign-result-top svg{width:28px;height:28px;color:#c9e3c2;flex:none}
+.campaign-result-top .clover-logo{width:28px;height:28px;color:#c9e3c2;flex:none}
 .campaign-price-area{padding:24px 0 22px}
 .campaign-result-caption{color:#c6ddc3;font-size:12px;margin-bottom:7px}
 .campaign-amount{font-size:clamp(48px,5.8vw,80px);letter-spacing:-.075em;line-height:1.05;font-variant-numeric:tabular-nums;font-weight:500;color:#f4faef;white-space:nowrap;transform-origin:left center}

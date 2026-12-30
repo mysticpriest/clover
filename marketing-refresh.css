@@ -47,7 +47,7 @@ body>header{background:#ffffffed;border-color:var(--line);backdrop-filter:blur(1
 .hero-showcase{min-width:0;background:#fff;border:1px solid #cfe0d6;border-radius:15px;padding:14px;box-shadow:0 24px 70px #224f3515;animation:arrive .65s .12s both}
 .showcase-top,.showcase-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 4px 12px;font-size:11px;color:#50695c;font-weight:600}
 .showcase-top>span:first-child{display:flex;align-items:center;gap:7px}
-.showcase-top svg{width:18px;height:18px;color:var(--green)}
+.showcase-top .clover-logo{width:18px;height:18px;color:var(--green)}
 .showcase-window{border:1px solid #d5e4da;border-radius:10px;overflow:hidden;background:#edf5ef}
 .showcase-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #d5e4da;background:#f8fbf9;font-size:10px;color:#456352;font-weight:650;letter-spacing:.045em}
 .showcase-body{padding:clamp(15px,2.3vw,29px);background:linear-gradient(140deg,#f7fbf8,#e3f0e7)}
@@ -119,3 +119,5 @@ body>footer .footrow{padding-block:12px}
 @media(max-width:700px){.wrap{width:calc(100% - 32px)}.nav{height:65px;position:static}.navlinks{background:#fff;gap:0;border-color:var(--line);max-height:calc(100dvh - 65px);overflow-y:auto}.navlinks>a{padding:13px 10px}.navlinks .mobilebook{color:var(--green)}.clover-mega>summary{padding:13px 10px;justify-content:space-between}.clover-mega-panel{position:static;max-width:none;box-shadow:none;border-radius:9px;margin:0 0 8px;padding:12px}.mega-links{grid-template-columns:1fr;gap:3px}.mega-links a{padding:8px}.mega-intro{padding-bottom:10px}.mega-bottom{padding-top:10px}.hero{padding:52px 0 34px}.hero .actions{flex-wrap:wrap}.hero h1{letter-spacing:-.055em}.head h2,.split h2,.closing h2,.fit-copy h2{font-size:clamp(33px,8vw,46px)}.section{padding:60px 0}.card,.benefit{padding:20px}.strip .wrap{gap:10px 18px}}
 @media(max-width:380px){.hero h1{font-size:39px}.hero-showcase{padding:8px}.showcase-bar{font-size:9px;padding:10px}.showcase-top,.showcase-bottom{font-size:10px}.pipeline-flow li{grid-template-columns:32px minmax(0,1fr);padding:10px;gap:8px}.pipeline-icon{width:32px;height:32px}.pipeline-arrow{display:none}}
 @media(prefers-reduced-motion:reduce){.hero-showcase{animation:none!important}.pipeline-flow li:hover{transform:none}}
+
+.clover-logo{display:block;object-fit:contain;flex:none}

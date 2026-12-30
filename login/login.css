@@ -16,7 +16,7 @@ a:focus-visible { outline: 3px solid #70b34e; outline-offset: 4px; border-radius
 .site-header, .site-footer { width: min(1240px, calc(100% - 64px)); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .site-header { min-height: 88px; }
 .brand { display: inline-flex; align-items: center; gap: 7px; font-size: 30px; font-weight: 750; letter-spacing: -.08em; white-space: nowrap; }
-.brand svg { color: #28734e; }
+.brand .clover-logo { color: #28734e; }
 .site-header nav { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 600; color: #385247; }
 .site-header nav a:hover, .help a:hover { color: #28734e; text-decoration: underline; text-underline-offset: 4px; }
 .back { border: 1px solid #c3d2c9; border-radius: 8px; padding: 10px 14px; }
@@ -24,7 +24,7 @@ a:focus-visible { outline: 3px solid #70b34e; outline-offset: 4px; border-radius
 .intro { background: #153c2a; color: #fff; min-height: 620px; padding: clamp(32px, 5vw, 58px); display: flex; flex-direction: column; justify-content: space-between; gap: 42px; position: relative; isolation: isolate; }
 .intro::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 100% 5%, #76b94d30, transparent 65%); }
 .workspace-name { font-size: 19px; font-weight: 650; letter-spacing: -.04em; display: flex; align-items: center; gap: 10px; }
-.workspace-mark { display: grid; place-items: center; width: 34px; height: 34px; background: #bce878; color: #173d29; border-radius: 8px; font-size: 27px; }
+.workspace-mark { width: 34px; height: 34px; }
 .intro h1 { margin: 0 0 21px; font-size: clamp(35px, 4.5vw, 60px); font-weight: 550; line-height: 1.08; letter-spacing: -.06em; }
 .intro h1 em { font: italic 400 1.09em/1.1 Georgia, serif; letter-spacing: -.05em; color: #cced9c; }
 .intro p { max-width: 390px; margin: 0; color: #d0e1d6; font-size: 16px; line-height: 1.65; }
@@ -66,7 +66,7 @@ a:focus-visible { outline: 3px solid #70b34e; outline-offset: 4px; border-radius
 @media (max-width: 480px) {
   .site-header { gap: 10px; }
   .brand { font-size: 25px; }
-  .brand svg { width: 28px; height: 28px; }
+  .brand .clover-logo { width: 28px; height: 28px; }
   .site-header nav { gap: 10px; font-size: 12px; }
   .back { padding: 8px 10px; }
   .intro { padding: 25px; }
@@ -75,3 +75,5 @@ a:focus-visible { outline: 3px solid #70b34e; outline-offset: 4px; border-radius
   .site-footer { gap: 10px; flex-wrap: wrap; align-content: center; min-height: 70px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+.clover-logo { display: block; object-fit: contain; flex: none; }

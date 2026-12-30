@@ -27,7 +27,7 @@
 .fit-dialog-layout{height:100%;display:flex;flex-direction:column;min-height:0}
 .fit-dialog .fit-dialog-header{position:static;background:transparent;border:0;backdrop-filter:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 30px 8px;flex:none}
 .fit-dialog-brand{display:flex;align-items:center;gap:7px;font-size:25px;font-weight:700;letter-spacing:-.08em}
-.fit-dialog-brand svg{width:25px;height:25px;color:#367746}
+.fit-dialog-brand .clover-logo{width:25px;height:25px;color:#367746}
 .fit-header-right{display:flex;align-items:center;gap:14px}
 .fit-header-meta{font-size:11px;color:#536f5c;letter-spacing:.05em}
 .fit-close{display:grid;place-items:center;width:38px;height:38px;border:1px solid #d3dfd0;background:#eaf1e8;border-radius:50%;color:#285b3a;cursor:pointer;transition:background .2s;flex:none}
