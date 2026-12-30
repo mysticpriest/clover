@@ -1,0 +1,246 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="/cloveros/clover.svg"><meta name="theme-color" content="#12291f"><title>CloverOS · Sales operations</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f7;color:#172720;font:14px Arial,sans-serif;--g:#008859;--m:#677570;--b:#e1e7e4}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--b);background:white;border-radius:9px;padding:10px 14px;font-size:13px;font-weight:550}button:hover,.btn:hover,tr[onclick]:hover{background:#eff6f2;cursor:pointer}.primary{background:var(--g);color:white;border-color:var(--g)}.primary:hover{background:#006942}svg{display:block;flex-shrink:0}.row,.between,nav button,.profile{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}aside{position:fixed;inset:0 auto 0 0;background:white;border-right:1px solid var(--b);width:216px;display:flex;flex-direction:column;padding:26px 15px 18px;overflow:auto;z-index:2}.brand{font-size:23px;letter-spacing:-1px;font-weight:750;margin:0 11px 36px}.brand span{color:var(--g)}nav button,aside>button{width:100%;border:0;justify-content:flex-start;color:#52615b;font-size:14px;padding:12px;gap:13px;margin:2px 0}.active{color:#00794f;background:#e4f6ed;font-weight:bold}.cap{font-size:10px;color:#82908a;font-weight:bold;letter-spacing:1.5px;margin:18px 12px 9px}.profile{border-top:1px solid var(--b);padding:20px 7px 0;margin-top:14px}.avatar,.tile{display:grid;place-items:center;flex-shrink:0;width:33px;height:33px;border-radius:50%;background:#d9f3e6;color:#116749;font-weight:bold;font-size:12px}small,.muted{color:var(--m);font-size:12px;font-weight:400}small{display:block;margin-top:5px;line-height:1.4}.mode{margin-top:auto;padding-top:32px}.mode button{width:100%;background:#f7f9f8}
+main{margin-left:216px;padding:30px 3%;max-width:1750px}h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:-1px}h2{font-size:17px;letter-spacing:-.45px}header{margin-bottom:25px}header p{color:var(--m);margin-top:7px;font-size:13px}.grid,.charts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:white;border:1px solid var(--b);border-radius:15px;box-shadow:0 2px 4px #17272003;padding:21px;min-width:0}.stat{position:relative;overflow:hidden}.stat strong{display:block;font-size:29px;letter-spacing:-1px;margin:14px 0 7px}.stat .row{font-size:13px;color:#4e5e57;font-weight:500}.tile{border-radius:9px;width:30px;height:30px}.spark{position:absolute;bottom:20px;right:14px;width:29%;height:38px}.charts{grid-template-columns:1.95fr 1fr;margin:18px 0}.legend{font-size:12px;color:var(--m);gap:15px}.dot:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:7px}.chart{width:100%;height:222px;margin-top:15px;overflow:visible}.donut{height:144px;width:144px;margin:14px auto 11px;display:grid;place-items:center;border-radius:50%}.donut div{background:white;border-radius:50%;width:114px;height:114px;display:grid;place-content:center;text-align:center}.donut b{font-size:30px;letter-spacing:-1px}.line{font-size:13px;padding:5px 0}.table{padding:0;overflow:hidden;margin-bottom:18px}.table>.between{padding:19px 21px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:13px}th,td{padding:14px 20px;border-top:1px solid #edf0ee}th{background:#fafbfa;font-size:12px;color:var(--m);font-weight:500;padding-block:12px}.link{border:none;padding:4px;color:var(--g);background:none}.bar{height:6px;background:#edf1ef;border-radius:5px;min-width:64px;width:7vw;overflow:hidden}.bar i{display:block;height:100%;background:var(--c);border-radius:5px}.badge{font-size:12px;padding:5px 9px;border-radius:20px;color:var(--ink);background:var(--bg);font-weight:500}.logo{color:white;font-size:19px}.date{position:relative}.date input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.date input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}.mobile{display:none}.empty{text-align:center;padding:42px;color:var(--m)}dialog{border:0;border-radius:17px;width:min(475px,94vw);color:inherit;padding:25px;box-shadow:0 20px 80px #10282030}dialog::backdrop{background:#0b261f60}form{display:grid;gap:16px}label{font-size:13px;font-weight:550}input,select{border:1px solid #d5deda;padding:11px;background:white;border-radius:8px;margin-top:6px;width:100%;min-width:0}form p,.note{line-height:1.55;color:var(--m);font-size:13px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.danger{color:#b63324}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);border-radius:10px;background:#142f25;color:white;padding:14px 22px;z-index:9}#toast:empty{display:none}.stack{display:grid;gap:16px}.foot{padding-top:9px;font-size:12px;color:var(--m)}
+@media(max-width:1150px){aside{width:186px}main{margin-left:186px;padding:24px 2%}.card:not(.table){padding:16px}.grid,.charts{gap:10px}.spark{display:none}td,th{padding-inline:14px}}
+@media(max-width:970px){aside{display:none}aside.open{display:flex;box-shadow:0 0 0 100vw #17322655;width:225px}.mobile{display:flex;margin-bottom:18px}main{margin:0;padding:18px}.grid{grid-template-columns:1fr 1fr}.spark{display:block}}
+@media(max-width:720px){.charts{grid-template-columns:1fr}header,.charts .card>.between:first-child{align-items:flex-start!important;flex-direction:column}header{gap:17px!important;margin-bottom:15px}.spark{display:none}.stat strong{font-size:24px}.stat .row{font-size:12px;gap:6px}.card:not(.table){padding:13px}.stat small{font-size:11px}.chart{height:180px}main{padding:13px}.tile{width:25px;height:25px}.date,button{padding:10px}.table>.between{padding:15px}.pair{gap:7px}.grid{gap:8px}}
+
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f6f8f5;--g:#247047}
+aside{background:#12291f;color:#f9fff6;border:0}
+.brand{font-size:24px;letter-spacing:-1.2px;gap:10px}
+aside .brand span,aside .cap{color:#b5e878}
+aside .cap{font-size:10px;color:#9db1a6}
+nav button{background:transparent;color:#d3dfd8}
+nav button:hover,.mode button:hover{background:#254235;color:white}
+nav .active,nav .active:hover{color:#132d1b;background:linear-gradient(105deg,#95dc5d,#c4e772);font-weight:650}
+.mode button{background:#1d382c;border-color:#365144;color:#edf7ef}
+.profile{border-color:#365144}.profile small{color:#aec4b6}.profile .avatar{background:#c0e98d;color:#163722}
+.mobile .brand span{color:#44811e}
+.primary{background:#1c613e;border-color:#1c613e}.primary:hover{background:#14492e}
+button:focus-visible{outline:3px solid #82c94c;outline-offset:2px}
+</style>
+<aside></aside><main></main><dialog></dialog><div id=toast role=status></div>
+<script>
+const $=s=>document.querySelector(s),icons=[
+'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+'M4 21V4h11v17M15 9h5v12M2 21h20M8 8h3M8 12h3M8 16h3',
+'M2 20v-2q0-5 7-5t7 5v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 4q6 3 0 6M18 14q4 1 4 6',
+'M2 12h5l3-9 4 18 3-9h5',
+'M3 4h18v4H3zM6 11h12v4H6zM9 18h6v3H9z',
+'M4 5h15v4H4a2 2 0 0 1 0-4M2 7v12q0 2 2 2h17V9M21 13h-6v4h6',
+'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',
+'M12 5v14M5 12h14','M5 12h14m-6-6 6 6-6 6','M6 9l6 6 6-6','M9 6l6 6-6 6',
+'M12 2v20M17 6q-2-2-6-2c-6 0-6 8 1 8s7 8 0 8q-4 0-6-3',
+'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 12l9-9',
+'M4 6h16M4 12h16M4 18h16','M6 6l12 12M6 18 18 6','M4 8h16l-4-4M20 16H4l4 4',
+'M6 2H3q-1 18 18 19v-5l-5-2-2 2q-5-2-6-6l2-2-2-6z']
+const I=(i,w=18)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>'
+const brand='<div class="row brand"><img src="/cloveros/clover.svg" alt="" width="36" height="36"><div>Clover<span>OS</span></div></div>'
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;'),num=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>'$'+num(n),sum=(a,k)=>a.reduce((s,x)=>s+(+x[k]||0),0),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-'),today=iso(new Date()),uid=()=>crypto.randomUUID()
+const blank=()=>({clients:[],team:[],logs:[],deals:[],costs:[]})
+function sample(){
+let x=blank()
+x.team=['Mila Petrova','Alex Stone','Sara Kim','Max Reed'].map((name,i)=>({id:'t'+i,name,pay:400}))
+x.clients=['Orbit Media','Vertex Digital','Northstar Studio','Pulse Creative','Forma Agency'].map((name,i)=>({id:'c'+i,name,fee:[1800,1500,1600,1500,1500][i],target:10,rep:'t'+i%4}))
+let days=[1,2,3,4,7,8,9,10,11,14,15,16,17,18,21]
+x.clients.forEach((c,i)=>days.forEach((d,j)=>{
+let dials=(i%4?105:51)+(i*7+j*13)%23
+x.logs.push({id:uid(),date:'2026-12-'+String(d).padStart(2,'0'),client:c.id,rep:c.rep,hours:i%4?4:2,dials,connections:Math.round(dials*.12),meetings:+['101111011011101','010100101001010','111001101101010','101011010100101','001001000100010'][i][j]})
+}))
+x.costs=['Quo · 5 seats','Bitola office','Utilities estimate'].map((name,i)=>({name,amount:[100,60,15][i],id:uid(),date:'2026-12'}))
+return x}
+let demo=localStorage.mode==='demo',db,page=0,month,logs,clients,people,days,elapsed,asof,goal,met,riskOnly=false,timer
+let person=null,revision=0,liveSnapshot=blank(),busy=false
+const key=()=>demo?'clover-demo1':'clover-live1'
+async function wsCall(action,body={}){
+ const r=await fetch('/cloveros/api/workspace/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Clover':'1'},body:JSON.stringify(body)})
+ let d;try{d=await r.json()}catch{throw Error('Could not reach the shared workspace. Sign in and retry.')}
+ if(!r.ok){const e=Error(d.error||'Request failed. Retry.');e.status=r.status;throw e}
+ return d
+}
+function setLive(d){revision=d.revision;liveSnapshot=structuredClone(d.data);if(d.person)person=d.person;if(!demo)db=structuredClone(d.data)}
+function legacy(){
+ try{const d=JSON.parse(localStorage.getItem('clover-live1'));return d&&Object.keys(blank()).every(k=>Array.isArray(d[k]))&&Object.keys(blank()).some(k=>d[k].length)?d:null}catch{return null}
+}
+function load(){db=demo?(JSON.parse(localStorage.getItem('clover-demo1'))||sample()):structuredClone(liveSnapshot);month=demo?'2026-12':today.slice(0,7);if(demo)save()}
+function save(){if(demo)localStorage.setItem('clover-demo1',JSON.stringify(db))}
+async function refreshLive(){
+ if(busy)return
+ try{setLive(await wsCall('state'));if(!demo)render();notify('Shared workspace refreshed.')}catch(e){notify(e.message)}
+}
+async function migrateLegacy(){
+ if(busy||person?.role!=='owner'||revision!==0||!legacy())return
+ if(!confirm('Import the live records saved in this browser into the empty shared CloverOS workspace? Authorized administrators will then see them. Your local backup will remain unchanged.'))return
+ busy=true
+ try{setLive(await wsCall('save',{revision:0,data:legacy(),migration:true}));if(!demo)render();dialog.close();notify('Legacy records imported into the shared workspace.')}
+ catch(e){notify(e.message+' Your browser backup is unchanged.')}
+ finally{busy=false}
+}
+async function logout(){try{const r=await fetch('/cloveros/api/auth/logout',{method:'POST',headers:{'Content-Type':'application/json','X-Clover':'1'},body:'{}'});if(!r.ok)throw Error();location.assign('/login/')}catch{notify('Could not sign out. Please try again.')}}
+async function init(){
+ $('main').innerHTML='<section class="card" role=status>Opening shared CloverOS workspace…</section>'
+ try{setLive(await wsCall('state'));load();render();if(person.role==='owner'&&revision===0&&legacy())await migrateLegacy()}
+ catch(e){$('main').innerHTML='<section class="card"><h1>Unable to open CloverOS</h1><p class=note>'+esc(e.message)+'</p><p><a href="/login/">Return to sign in</a></p><button onclick="init()">Try again</button></section>'}
+}
+function notify(msg){$('#toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',3000)}
+const pages=['Overview','Clients','SDR team','Activity','Sales pipeline','Finances'],colors=['#00a36b','#f2ae35','#f27064'],statuses=['On track','Watch','At risk']
+function calc(){
+asof=demo?'2026-12-21':today
+days=Array.from({length:new Date(+month.slice(0,4),+month.slice(5),0).getDate()},(_,i)=>month+'-'+String(i+1).padStart(2,'0'))
+elapsed=days.filter(d=>d<=asof).length
+logs=db.logs.filter(x=>x.date.startsWith(month)&&x.date<=asof).sort((a,b)=>b.date.localeCompare(a.date))
+let summary=(list,k)=>list.map(x=>{let a=logs.filter(l=>l[k]===x.id),n=sum(a,'meetings'),hours=sum(a,'hours'),forecast=elapsed?Math.round(n*days.length/elapsed):0
+return {...x,n,hours,forecast,dials:sum(a,'dials'),connections:sum(a,'connections'),status:forecast>=x.target?0:forecast>=x.target*.8?1:2}})
+clients=summary(db.clients,'client');people=summary(db.team,'rep');goal=sum(clients,'target');met=sum(logs,'meetings')}
+function go(i,r=false){page=i;riskOnly=r;render();window.scrollTo(0,0)}
+function render(){
+calc()
+$('aside').className=''
+$('aside').innerHTML=brand+'<nav>'+pages.map((p,i)=>(i===0||i===4?'<div class=cap>'+(i?'BUSINESS':'WORKSPACE')+'</div>':'')+'<button class="'+(i===page?'active':'')+'" onclick="go('+i+')">'+I(i)+p+'</button>').join('')+'<div class=cap>INTEGRATIONS</div><button onclick="hubPage()"><span style="color:#f67847">'+I(4)+'</span>HubSpot</button><button onclick="cricketPage()">'+I(3)+'Cricket</button></nav><div class=mode><button onclick="workspace()">'+I(15)+(demo?'Demo workspace':'Shared workspace')+'</button></div><div class=profile><span class=avatar>'+esc(person?.name?.split(' ').map(s=>s[0]).join('').slice(0,2)||'C')+'</span><div><b>'+esc(person?.name||'Clover')+'</b><small>'+esc(person?.role==='owner'?'Owner':'Administrator')+' · CloverB2B</small><button type=button class=link onclick="logout()" style="color:#d6edcf;font-size:12px">Sign out</button><a style="color:#d6edcf;font-size:12px" href="/cloveros/change-password">Change password</a></div></div>'
+let date=new Date(month+'-01T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})
+$('main').innerHTML='<div class="mobile between"><button onclick="document.querySelector(\'aside\').className=\'open\'">'+I(13)+'</button>'+brand.replace('class="row brand"','class="row brand" style="margin:0"')+'</div><header class=between><div><h1>'+pages[page]+'</h1><p>'+(demo?'Demo data · As of Dec 21, 2026':'CloverB2B · Shared workspace')+'</p></div><div class=row><label class="btn date">'+I(6,16)+date+I(9,15)+'<input aria-label="Reporting month" type=month value="'+month+'" onclick="this.showPicker?.()" onchange="if(this.value){month=this.value;render()}"></label><button class=primary onclick="edit(\''+['logs','clients','team','logs','deals','costs'][page]+'\')">'+I(7,16)+['Log activity','Add client','Add SDR','Log activity','Add deal','Add expense'][page]+'</button></div></header>'+[overview,clientPage,teamPage,activity,pipeline,finance][page]()+'<div class=foot>Current contracts and salaries · Activity and expenses for '+date+'</div>'
+if(page<4)ckInline(['overview','clients','team','activity'][page])
+}
+function stat(i,title,value,sub,k){
+let color=['#00966a','#397bea','#8955d5','#ed8a2b'][i],a=days.slice(0,elapsed).filter(d=>![0,6].includes(new Date(d+'T12:00').getDay())).slice(-12).map(d=>{let rows=logs.filter(x=>x.date===d);return k==='connections'?sum(rows,k)/(sum(rows,'dials')||1):sum(rows,k)})
+return '<div class="card stat"><div class=row><span class=tile style="color:'+color+';background:'+color+'15">'+I([11,6,16,12][i],17)+'</span>'+title+'</div><strong>'+value+'</strong><small>'+sub+'</small>'+(k&&Math.max(...a)>0?'<svg class=spark viewBox="0 0 85 40"><polyline fill="none" stroke="'+color+'" stroke-width="2" stroke-linejoin="round" points="'+a.map((n,j)=>[j*83/(a.length-1||1),36-30*(n-Math.min(...a))/(Math.max(...a)-Math.min(...a)||1)].join(',')).join(' ')+'"/></svg>':'')+'</div>'}
+function chart(){
+let max=Math.max(10,Math.ceil(Math.max(goal,met)/10)*10),X=d=>32+494*d/days.length,Y=n=>190-n/max*178,points=[[32,190]],total=0
+days.slice(0,elapsed).forEach((d,i)=>{total+=sum(logs.filter(x=>x.date===d),'meetings');points.push([X(i+1),Y(total),total])})
+let path=points.map(([x,y])=>x+','+y).join(' L'),last=points.at(-1)
+return '<svg class=chart viewBox="0 0 540 220" preserveAspectRatio="none"><defs><linearGradient id=fade x2="0" y2="1"><stop stop-color="#05ae72" stop-opacity=".24"/><stop offset="1" stop-color="#05ae72" stop-opacity=".015"/></linearGradient></defs>'+Array.from({length:6},(_,i)=>'<path d="M32 '+Y(max*i/5)+'H526" stroke="#e2e9e5" stroke-dasharray="3 3"/><text x="0" y="'+(Y(max*i/5)+4)+'" fill="#74827c" font-size="12">'+max*i/5+'</text>').join('')+[1,5,10,15,20,25,days.length].map(d=>'<text x="'+X(d)+'" text-anchor="middle" y="215" fill="#74827c" font-size="12">'+d+'</text>').join('')+'<path d="M32 190L526 '+Y(goal)+'" stroke="#a7b3ae" stroke-width="2" stroke-dasharray="6 5"/><path d="M'+path+' V190 H32Z" fill="url(#fade)"/><path d="M'+path+'" fill="none" stroke="#009861" stroke-width="3" stroke-linejoin="round"/>'+points.slice(1).map(([x,y,n],i)=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="transparent"><title>'+days[i]+' · '+n+' meetings</title></circle>').join('')+'<circle cx="'+last[0]+'" cy="'+last[1]+'" r="5" fill="#009861" stroke="white" stroke-width="2"/></svg>'}
+const dot=(s,c)=>'<span class=dot style="--c:'+c+'">'+s+'</span>'
+function overview(){
+let counts=colors.map((c,i)=>clients.filter(x=>x.status===i).length),pct=0,gradient=counts.map((n,i)=>{let old=pct;pct+=100*n/(clients.length||1);return colors[i]+' '+old+'% '+pct+'%'}).join(',')
+return '<div class=grid>'+stat(0,'Monthly revenue',money(sum(clients,'fee')),clients.length+' active clients')+stat(1,'Meetings booked',met+' <span style="color:#91a099;font-size:18px">/ '+goal+'</span>',(goal?Math.round(met/goal*100):0)+'% of goal','meetings')+stat(2,'Total dials',num(sum(logs,'dials')),num(sum(logs,'connections'))+' connects','dials')+stat(3,'Connect rate',(sum(logs,'dials')?(100*sum(logs,'connections')/sum(logs,'dials')).toFixed(1):0)+'%',people.length+' SDRs','connections')+'</div><div class=charts><div class=card><div class=between><h2>Meeting pace</h2><div class="row legend">'+dot('Booked','#009861')+'<span>┄ &nbsp;Target</span></div></div>'+chart()+'</div><div class=card><div class=between><h2>Client health</h2><button class=link onclick="explain()" aria-label="Forecast method">ⓘ</button></div><div class=donut style="background:'+(clients.length?'conic-gradient('+gradient+')':'#edf1ef')+'"><div><b>'+clients.length+'</b><span class=muted>Clients</span></div></div>'+counts.map((n,i)=>'<div class="between line">'+dot(statuses[i],colors[i])+'<b>'+n+'</b></div>').join('')+'</div></div>'+clientTable(true)}
+function table(title,action,headers,rows){return '<section class="card table"><div class=between><h2>'+title+'</h2>'+action+'</div><div class=scroll><table><thead><tr>'+headers.split('|').map(h=>'<th>'+h+'</th>').join('')+'<th></th></tr></thead><tbody>'+(rows||'<tr><td colspan="10" class=empty>No entries yet</td></tr>')+'</tbody></table></div></section>'}
+function tr(cells,fn){return '<tr onclick="'+fn+'">'+cells.map(v=>'<td>'+v+'</td>').join('')+'<td><button class=link aria-label="Open details">'+I(10,16)+'</button></td></tr>'}
+function by(k,id){return db[k].find(x=>x.id===id)||{name:'Unassigned'}}
+function who(id){let x=by('team',id),i=db.team.indexOf(x);return '<span class=row><span class=avatar style="width:27px;height:27px;font-size:10px;background:'+(['#e5e3fd','#dcecfb','#fde6d8','#dcf2e2'][i%4]||'#eee')+';color:#35483f">'+esc(x.name.split(' ').map(s=>s[0]).join('').slice(0,2))+'</span>'+esc(x.name)+'</span>'}
+function clientTable(home){
+return table('Client fulfillment',home?'<button class=link onclick="go(1)">View all clients '+I(8,16)+'</button>':'<button onclick="go(1,!riskOnly)">'+(riskOnly?'Show all':'Below target')+'</button>','Client|Lead SDR|Meetings|Forecast|Monthly fee|Status',clients.map((x,i)=>riskOnly&&!x.status?'':tr(['<b class=row><span class="tile logo" style="background:'+['#191d24','#6361e9','#3282fc','#ee7742','#153d35'][i%5]+'">'+['◉','◢','✳','ϟ','◩'][i%5]+'</span>'+esc(x.name)+'</b>',who(x.rep),'<span class=row><span class=bar><i style="--c:'+colors[x.status]+';width:'+Math.min(100,x.n/x.target*100)+'%"></i></span>'+x.n+' / '+x.target+'</span>',x.forecast,money(x.fee),'<span class=badge style="--ink:'+['#007e50','#996000','#bc3e34'][x.status]+';--bg:'+['#def7ea','#fff3d6','#ffe9e7'][x.status]+'">'+dot(statuses[x.status],colors[x.status])+'</span>'],"detail('"+x.id+"')")).join(''))}
+function clientPage(){return clientTable(false)+'<button onclick="explain()">How forecasts work</button>'}
+function teamPage(){return table('SDR performance','','SDR|Hours|Dials|Connects|Meetings|Meetings / hr|Salary',people.map(x=>tr([who(x.id),num(x.hours),num(x.dials),x.connections,x.n,x.hours?(x.n/x.hours).toFixed(2):'—',money(x.pay)],"edit('team','"+x.id+"')")).join(''))}
+function activity(){return table('Activity log','','Date|Client|SDR|Hours|Dials|Connects|Booked',logs.map(x=>tr([x.date,esc(by('clients',x.client).name),who(x.rep),x.hours,x.dials,x.connections,x.meetings],"edit('logs','"+x.id+"')")).join(''))}
+function pipeline(){return table('All opportunities · '+money(sum(db.deals.filter(x=>!['Won','Lost'].includes(x.stage)),'value'))+' open','','Company|Monthly value|Stage|Next follow-up|Setter|Commission due',db.deals.map(x=>tr([esc(x.name),money(x.value),esc(x.stage),x.date,esc(x.setter),money(x.stage==='Won'&&!x.paid?x.commission:0)],"edit('deals','"+x.id+"')")).join(''))+'<p class=note>Winning a deal records the commission in the close month. Add a client when service begins. Mark commissions paid in the deal.</p>'}
+function finance(){
+let rev=sum(clients,'fee'),pay=sum(people,'pay'),costs=db.costs.filter(x=>x.date===month),won=db.deals.filter(x=>x.stage==='Won'&&x.closed?.startsWith(month)),cost=sum(costs,'amount')+sum(won,'commission')
+return '<div class=grid>'+stat(0,'Monthly fees',money(rev),'Current contracts')+stat(1,'Payroll',money(pay),'Current salaries')+stat(2,'Other costs',money(cost),'Includes commissions')+stat(3,'Remaining',money(rev-pay-cost),'Before unlisted costs')+'</div><br>'+table('Expenses & commissions','','Description|Period|Amount',costs.map(x=>tr([esc(x.name),x.date,money(x.amount)],"edit('costs','"+x.id+"')")).join('')+won.map(x=>tr(['Setter · '+esc(x.name),x.closed,money(x.commission)],"edit('deals','"+x.id+"')")).join(''))+'<p class=note>Planning estimate only. Current salaries and fees apply across months. Enter overhead each month. Remaining excludes any unrecorded taxes, owner pay and other costs.</p>'}
+const dialog=$('dialog')
+function modal(title,content,submit){
+dialog.innerHTML='<form><div class=between><h2>'+title+'</h2><button type=button class=link onclick="dialog.close()" aria-label=Close>'+I(14)+'</button></div>'+content+'</form>'
+$('form').onsubmit=e=>{e.preventDefault();submit?.(Object.fromEntries(new FormData(e.target)))}
+if(!dialog.open)dialog.showModal()}
+function explain(){modal('How forecasts work','<p>Booked meetings ÷ calendar days elapsed × days in the month, rounded to the nearest meeting. Includes today. The dashed line shows steady progress toward the combined monthly target.</p><p>On track means the forecast meets the target. Watch means 80–99%. At risk means below 80%. Missing logs count as zero. Early forecasts are sensitive to small samples.</p>')}
+function detail(id){
+let x=clients.find(c=>c.id===id),left=Math.max(0,x.target-x.n)
+modal(esc(x.name),'<div class=pair>'+stat(1,'Booked',x.n+' / '+x.target,left+' still needed')+stat(3,'Forecast',x.forecast,statuses[x.status])+'</div><p>'+num(x.dials)+' dials · '+x.connections+' connections · '+num(x.hours)+' calling hours</p><p>'+(!left?'Target reached.':x.n?'At the current booking rate, allow '+Math.ceil(left*x.hours/x.n)+' more calling hours to hit target.':'Log a booking to estimate remaining hours.')+' '+(days.length-elapsed)+' calendar days remaining.</p><div class=between><button type=button onclick="edit(\'clients\',\''+id+'\')">Edit client</button><button type=button class=primary onclick="edit(\'logs\',null,\''+id+'\')">Log activity</button></div>')}
+function edit(k,id,client){
+if(k==='logs'&&(!db.team.length||!db.clients.length)){let t=db.team.length?'clients':'team';return modal('Set up activity','<p>Add an SDR and a client before logging calls.</p><button type=button class=primary onclick="edit(\''+t+'\')">'+(t==='team'?'Add SDR':'Add client')+'</button>')}
+let o=id?by(k,id):{},day=days.filter(d=>d<=asof).at(-1)||asof
+let f=(key,title,type='text',v='',extra='')=>'<label>'+title+'<input name="'+key+'" type="'+type+'" value="'+esc(o[key]??v)+'" '+(type==='number'?'min="0" step="0.01" ':'')+extra+' required></label>'
+let count=(key,title,v=0,min=0)=>'<label>'+title+'<input name="'+key+'" type=number min="'+min+'" value="'+(o[key]??v)+'" required></label>'
+let pick=(key,title,arr,v)=>'<label>'+title+'<select name="'+key+'" required>'+arr.map(x=>'<option value="'+x.id+'" '+((o[key]??v)===x.id?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label>'
+let pair=(a,b)=>'<div class=pair>'+a+b+'</div>',rep=pick('rep','SDR',db.team,by('clients',client||db.clients[0]?.id).rep)
+let fields={
+team:f('name','SDR name')+f('pay','Monthly salary ($)','number',400),
+clients:f('name','Client name')+pair(f('fee','Monthly fee ($)','number',1500),count('target','Monthly target',10,1))+pick('rep','Lead SDR',[{id:'none',name:'Unassigned'},...db.team]),
+logs:f('date','Activity date','date',day,'max="'+asof+'"')+pick('client','Client',db.clients,client)+rep+pair(f('hours','Calling hours','number',2,'max="24"'),count('dials','Dials'))+pair(count('connections','Connections'),count('meetings','Meetings booked')),
+costs:f('name','Expense name')+pair(f('date','Month','month',month),f('amount','Amount ($)','number')),
+deals:f('name','Company')+pair(f('value','Monthly fee ($)','number',1500),pick('stage','Stage',['Prospect','Discovery','Proposal','Won','Lost'].map(name=>({name,id:name}))))+pair(f('date','Next follow-up','date',day),f('closed','Close date if won','date',day))+pair(f('setter','Setter','text','Founder'),f('commission','Commission ($)','number',300))+'<label><input style="width:auto" type=checkbox name=paid '+(o.paid?'checked':'')+'> Commission paid</label>'}
+modal((id?'Edit ':k==='logs'?'Log ':'Add ')+({logs:'activity',team:'SDR',clients:'client',costs:'expense',deals:'deal'})[k],fields[k]+'<small id=err class=danger></small><div class=between>'+(id?'<button class=danger type=button id=remove>Delete</button>':'<button type=button onclick="dialog.close()">Cancel</button>')+'<button class=primary>Save '+(id?'changes':k==='logs'?'activity':'entry')+'</button></div>',x=>{
+for(let el of $('form').elements)if(el.type==='number')x[el.name]=el.valueAsNumber
+if(x.name!==undefined&&!(x.name=x.name.trim()))return $('#err').textContent='Enter a name.'
+if(k==='logs'&&(!x.hours||x.connections>x.dials||x.meetings>x.connections))return $('#err').textContent='Check hours and counts. Dials must cover connections and connections must cover bookings.'
+x.id=id||uid()
+if(id)Object.assign(o,x,{paid:x.paid||false});else db[k].push(x)
+if(['costs','logs'].includes(k))month=x.date.slice(0,7)
+finish('Saved')})
+if(k==='logs')$('select[name=client]').onchange=e=>{let r=by('clients',e.target.value).rep;if(r!=='none')$('select[name=rep]').value=r}
+if(id)$('#remove').onclick=()=>{
+if(k==='clients'&&db.logs.some(x=>x.client===id)||k==='team'&&[...db.logs,...db.clients].some(x=>x.rep===id))return $('#err').textContent='This record is still linked to activity or clients. Remove those links first.'
+if(confirm('Delete this entry?')){db[k]=db[k].filter(x=>x.id!==id);finish('Deleted')}}
+}
+async function finish(s){
+ if(busy)return
+ if(demo){save();dialog.close();render();notify(s);return}
+ busy=true
+ const form=dialog.querySelector('form');if(form)for(const el of form.elements)el.disabled=true
+ try{setLive(await wsCall('save',{revision,data:db}));dialog.close();render();notify(s+' to shared workspace')}
+ catch(e){db=structuredClone(liveSnapshot);if(e.status===409){try{setLive(await wsCall('state'))}catch{}}
+ dialog.close();render();notify(e.message+' Please re-enter your change.')}
+ finally{busy=false}
+}
+function workspace(){
+modal('Workspace','<p>'+(demo?'Demo records are fictional and stored only in this browser. They never enter the shared production workspace.':'Live records are saved to Clover’s shared server workspace. All authorized Clover administrators see the same records. Refresh before editing if someone else is working.')+'</p><button type=button class=primary onclick="swap()">Switch to '+(demo?'shared workspace':'demo')+'</button>'+(!demo?'<button type=button onclick="dialog.close();refreshLive()">Refresh shared records</button>':'')+(!demo&&legacy()?'<button type=button onclick="backupLegacy()">Download old browser backup</button>':'')+(!demo&&person?.role==='owner'&&revision===0&&legacy()?'<button type=button onclick="migrateLegacy()">Import old browser records</button>':'')+'<button type=button onclick="backup()">Export JSON backup</button><label>Restore this workspace from backup<input type=file accept=".json" onchange="restore(this)"></label>')}
+function backupLegacy(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(legacy())],{type:'application/json'}));a.download='CloverOS-legacy-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+async function swap(){if(busy)return;try{if(demo)setLive(await wsCall('state'));demo=!demo;localStorage.mode=demo?'demo':'live';load();dialog.close();go(0)}catch(e){notify(e.message)}}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='CloverOS-'+(demo?'demo-':'')+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+async function restore(input){
+try{let d=JSON.parse(await input.files[0].text())
+let schema={team:'name pay',clients:'name fee target rep',logs:'date client rep hours dials connections meetings',deals:'name value stage date closed setter commission',costs:'name date amount'}
+for(let k in schema){if(!Array.isArray(d[k]))throw Error()
+for(let x of d[k]){if(Object.keys(x).some(t=>!['id','paid',...schema[k].split(' ')].includes(t)))throw Error();if(!/^[a-z0-9-]+$/.test(x.id)||typeof x.id!=='string')throw Error()
+for(let field of schema[k].split(' ')){let v=x[field];if(['name','stage','setter','date','closed','rep','client'].includes(field)?typeof v!=='string':!Number.isFinite(v)||v<0)throw Error()}
+if(('date' in x)&&!/^\d{4}-\d\d(-\d\d)?$/.test(x.date)||('closed' in x)&&!/^\d{4}-\d\d-\d\d$/.test(x.closed))throw Error()}}
+if(confirm(demo?'Replace demo records with this backup?':'Replace ALL shared manual records for all administrators with this backup? Cricket and HubSpot will not change.')){db=d;finish('Backup restored')}}
+catch{alert('Cannot restore this file. Choose a CloverOS backup.')}}
+$('main').addEventListener('click',e=>{if(e.target.closest('.mobile'))return;$('aside').className=''})
+let hsGeneration=0
+function hubPage(){
+ const ticket=++hsGeneration
+ $('aside').className=''
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.textContent==='HubSpot'))
+ $('main').innerHTML='<div class="mobile between"><button onclick="document.querySelector(\'aside\').className=\'open\'">'+I(13)+'</button>CloverOS</div><header class=between><div><h1>HubSpot</h1><p>Live deals and contacts · Read-only · Separate from demo and shared manual records</p></div><button onclick="go(4)">Shared pipeline '+I(8)+'</button></header><div class=stack id=hub></div>'
+ let rows=[],next=null,connected=false,box=$('#hub')
+ const setup=()=>'<section class="card stack" style="max-width:660px"><div class=row><span class=tile style="background:#ffede5;color:#da511b">'+I(4)+'</span><h2>Connect your HubSpot account</h2></div><p class=note>Use Clover’s own HubSpot account. CloverOS reads deals, pipeline stages and contacts. The company key is encrypted on the server. Only the workspace owner can change it.</p><ol style="padding-left:20px;line-height:1.8;margin:0"><li>Open HubSpot → Development → Keys → Service Keys. You may also find it under Settings → Integrations.</li><li>Create a key named CloverOS with only <code style="overflow-wrap:anywhere">crm.objects.deals.read</code> and <code style="overflow-wrap:anywhere">crm.objects.contacts.read</code>.</li><li>Paste it below. CloverOS saves the key after checking deal access. Replacement keys must pass both checks.</li></ol><form id=connect autocomplete=off><label>HubSpot service key<input type=password required minlength=10 maxlength=500 autocomplete=off placeholder="Paste service key" spellcheck=false></label><button class=primary>Verify and connect</button></form><p class=note>Never send your key in chat. Missing Service Keys? Check with your HubSpot administrator. <a href="https://developers.hubspot.com/changelog/service-keys" target="_blank" rel="noopener noreferrer">HubSpot guide ↗</a></p></section>'
+ let tab='deals',query='',updating=false
+ const actions=()=>'<div class="card between" style="flex-wrap:wrap"><div class=row><button id=deals class="'+(tab==='deals'?'active':'')+'">Deals</button><button id=contacts class="'+(tab==='contacts'?'active':'')+'">Contacts</button></div><div class=row style="flex-wrap:wrap"><button id=refresh>Refresh</button>'+ (person?.role==='owner'?'<button id=update>Update key</button><button class=danger id=unlink>Disconnect</button>':'')+'</div></div>'
+ const search=()=>'<form id=lookup class=row style="flex-wrap:wrap"><input style="flex:1;min-width:160px;margin:0" type=search aria-label="Search HubSpot contacts" maxlength=180 placeholder="Search by name, email or phone" value="'+esc(query)+'"><button class=primary>Search</button>'+(query?'<button type=button id=clear>Clear</button>':'')+'</form>'
+ function show(error='',labels=true){
+ const contacts=tab==='contacts'
+ let content=connected?actions()+(contacts&&!updating?search():''):''
+ if(error)content+='<div class="card danger" role=alert>'+esc(error)+' <button id=retry>Retry</button></div>'
+ if(!connected&&person?.role!=='owner')content+='<div class=card>Ask the workspace owner to connect Clover’s HubSpot account.</div>';else if(!connected||updating)content+=setup().replace('Connect your HubSpot account',updating?'Update your HubSpot key':'Connect your HubSpot account').replace('Verify and connect',updating?'Verify and replace':'Verify and connect')+(updating?'<button id=cancelKey>Cancel</button>':'')
+ else if(!error){
+ const cells=rows.map(x=>{
+ let fields=contacts?[x.name,x.company,x.title,x.email,x.phone,x.mobile]:[x.name,x.pipeline,x.stage,x.amount!=null&&x.amount!==''?num(Number(x.amount))+' '+(x.currency||''):'—',x.close]
+ return '<tr>'+fields.map(v=>'<td>'+esc(v||'—')+'</td>').join('')+'</tr>'
+ }).join('')
+ content+=table('HubSpot '+tab+' · '+rows.length+' loaded','<span class=muted>'+new Date().toLocaleTimeString()+'</span>',contacts?'Name|Company|Job title|Email|Phone|Mobile':'Deal|Pipeline|Stage|Amount|Close date',cells).replace('No entries yet',query?'No matching contacts':'No '+tab+' found')+(next?'<button id=more>Load more '+tab+'</button>':'')+'<p class=note>'+(!contacts&&!labels?'Pipeline names unavailable. Showing HubSpot IDs. ':'')+'Read-only live view. Refresh to see changes. Disconnect removes the saved key from CloverOS.</p>'
+ }
+ box.innerHTML=content
+ const reload=()=>{updating=false;run(tab,{query})}
+ for(const id of ['contacts','deals'])if($('#'+id))$('#'+id).onclick=()=>{tab=id;query='';reload()}
+ if($('#lookup'))$('#lookup').onsubmit=e=>{e.preventDefault();query=$('#lookup input').value.trim();reload()}
+ if($('#clear'))$('#clear').onclick=()=>{query='';reload()}
+ if($('#update'))$('#update').onclick=()=>{updating=true;show()}
+ if($('#cancelKey'))$('#cancelKey').onclick=reload
+ if($('#retry'))$('#retry').onclick=()=>connected?reload():run('status')
+ if($('#connect'))$('#connect').onsubmit=e=>{e.preventDefault();const field=$('#connect input'),key=field.value;field.value='';run(updating?'replace':'connect',{key})}
+ if($('#refresh'))$('#refresh').onclick=reload
+ if($('#more'))$('#more').onclick=()=>run(tab,{after:next,query})
+ if($('#unlink'))$('#unlink').onclick=()=>{if(confirm('Remove the saved HubSpot key from CloverOS? HubSpot records will stay unchanged.'))run('disconnect')}
+ }
+ async function run(action,body={}){
+ box.innerHTML='<section class=card role=status>Checking HubSpot connection…</section>'
+ try{
+ const response=await fetch('/cloveros/api/hubspot/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Clover':'1'},body:JSON.stringify(body)})
+ const result=await response.json()
+ if(ticket!==hsGeneration||!box.isConnected)return
+ if(!response.ok)return show(result.error||'Unable to connect.')
+ connected=result.connected
+ if(action==='status'&&connected)return run('deals')
+ if(action==='replace'){tab='contacts';query='';updating=false}
+ if(!connected||action==='connect'){tab='deals';updating=false;query=''}
+ rows=(body.after?rows:[]).concat(result.contacts||result.deals||[])
+ next=result.after
+ show('',result.labels)
+ }catch{if(box.isConnected)show('Cannot reach CloverOS. Check your sign-in and retry.')}
+ }
+ run('status')
+}
+/* CRICKET_UI */
+init()
+</script><script src="/cloveros/inspect.js"></script></html>

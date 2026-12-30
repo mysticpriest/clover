@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+ <meta name="theme-color" content="#153c2a"><title>Sign in · CloverOS</title>
+ <link rel="icon" type="image/svg+xml" href="/cloveros/clover.svg"><link rel="stylesheet" href="/cloveros/login.css">
+ <script src="/cloveros/login.js" defer></script><script src="/cloveros/inspect.js" defer></script>
+</head>
+<body>
+ <a class="skip" href="#main">Skip to content</a>
+ <header class="site-header"><a class="brand" href="/" aria-label="Clover B2B home"><img src="/cloveros/clover.svg" width="34" height="34" alt="">clover.</a><nav><a href="/portal/">Client portal</a><a class="back" href="/">Back to website</a></nav></header>
+ <main class="login-layout" id="main">
+  <section class="intro"><div class="workspace-name"><img src="/cloveros/clover.svg" width="34" height="34" alt="">CloverOS</div>
+   <div class="intro-copy"><h1>Your sales operation.<br><em>In one place.</em></h1><p>Manage campaigns, track your team's performance and stay on top of your business.</p></div>
+   <ul class="features"><li><span class="feature-icon">↗</span><span><strong>Sales intelligence</strong><small>Performance, targets and forecasts</small></span></li><li><span class="feature-icon">✓</span><span><strong>Client fulfillment</strong><small>Campaign activity and outcomes</small></span></li><li><span class="feature-icon">▦</span><span><strong>Connected operations</strong><small>HubSpot and Cricket analytics</small></span></li></ul>
+  </section>
+  <section class="sign-in"><div class="sign-in-inner">
+   <div class="lock-badge" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></div>
+   <p class="eyebrow">Team workspace</p><h2>Welcome back.</h2><p class="lead">Sign in with your Clover administrator account.</p>
+   <form id="auth-form" data-action="login" class="auth-form">
+    <label for="email">Work email</label><input type="email" id="email" name="email" autocomplete="username" placeholder="name@clover.com" required maxlength="254">
+    <label for="password">Password</label><div class="password-field"><input type="password" id="password" name="password" autocomplete="current-password" required maxlength="256" placeholder="Enter password"><button type="button" class="toggle-password" aria-label="Show password">Show</button></div>
+    <p id="error" class="error" role="alert" aria-live="polite" hidden></p>
+    <button class="primary" type="submit">Sign in to CloverOS</button>
+   </form>
+   <p class="auth-note">Authorized company accounts only. First-time sign-ins require a new password.</p>
+   <div class="divider"></div><p class="help">Trouble signing in? Contact your Clover workspace owner.</p>
+  </div></section>
+ </main>
+ <footer class="site-footer"><span>© Clover B2B</span><span>Private workspace · Authorized users only</span></footer>
+</body>
+</html>
