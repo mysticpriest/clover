@@ -112,7 +112,7 @@ async function cricketPage(){
  for(const s of box.querySelectorAll('[data-map]'))s.onchange=()=>{selection.set(s.dataset.map,s.value||null);updateCount()}
  updateCount()
  if($('#ckBind'))$('#ckBind').onchange=e=>bound=e.target.checked
- if($('#ckCampaign'))$('#ckCampaign').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target));extra.push({kind:'campaigns',id:crypto.randomUUID(),name:f.name.trim(),client_id:f.client||null,target:f.target===''?null:Number(f.target)});draw('Campaign added to the mapping directory. Save mappings or confirm the import to persist it.')}
+ if($('#ckCampaign'))$('#ckCampaign').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target));extra.push({kind:'campaigns',id:CloverCampaign.uid(),name:f.name.trim(),client_id:f.client||null,target:f.target===''?null:Number(f.target)});draw('Campaign added to the mapping directory. Save mappings or confirm the import to persist it.')}
  const mappings=()=>mappingList.map(v=>({kind:v.kind,id:v.id,target:selected(v)}))
  const action=async(name,body)=>{
  try{const b=await ckCall(name,body);preview=null;snapshot=null;selection.clear();extra=[];await loadState();tab=name==='commit'?'history':'mappings';draw(b.duplicate?'Already imported. No records changed.':name==='commit'?'Import complete. Reports now use the new snapshot.':'Mappings saved.')}

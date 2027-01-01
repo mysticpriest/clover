@@ -3,19 +3,33 @@ import fs from 'node:fs'
 import vm from 'node:vm'
 import assert from 'node:assert/strict'
 const elements=new Map(),stored=new Map(),events=new Map();
+let failNextWrite=false;const notices=[];
 const elem=()=>({innerHTML:'',className:'',isConnected:true,hidden:false,textContent:'',addEventListener(k,fn){events.set(k,fn)},querySelector(){return elem()},scrollIntoView(){},focus(){}});
 const root=elem();
 const $=s=>{if(s==='#cbWorkspace')return root;if(!elements.has(s))elements.set(s,elem());return elements.get(s)};
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;');
 const db={clients:[{id:'c1',name:'Synthetic client',fee:1500,target:10,rep:'s1'}],team:[{id:'s1',name:'Synthetic SDR',pay:400}],logs:[],deals:[],costs:[]};
-const ctx=vm.createContext({console,crypto:globalThis.crypto,structuredClone,db,$,document:{querySelectorAll:()=>[]},demo:false,I:()=>'',brand:'CloverOS',esc,num:x=>Number(x).toFixed(2),money:x=>'$'+x,uid:()=>crypto.randomUUID(),table:(title,act,headers,rows)=>title+act+headers+rows,localStorage:{getItem:()=>JSON.stringify(db)},FormData:class{constructor(f){return Object.entries(f.values)}},CloverLocal:{async get(k,f){return structuredClone(stored.get(k)??f)},async update(k,f,fn){const s=structuredClone(stored.get(k)??f);const r=fn(s);stored.set(k,s);return r}},confirm:()=>true,ckCall:async()=>({days:1,covered:0,campaigns:[],provisional:[]})});
+// Deliberately simulate an HTTP/older browser: randomUUID is unavailable.
+const ctx=vm.createContext({console,crypto:{getRandomValues:a=>globalThis.crypto.getRandomValues(a)},structuredClone,db,$,document:{querySelectorAll:()=>[]},demo:false,I:()=>'',brand:'CloverOS',esc,num:x=>Number(x).toFixed(2),money:x=>'$'+x,uid:()=>crypto.randomUUID(),table:(title,act,headers,rows)=>title+act+headers+rows,localStorage:{getItem:()=>JSON.stringify(db)},FormData:class{constructor(f){return Object.entries(f.values)}},CloverLocal:{async get(k,f){return structuredClone(stored.get(k)??f)},async update(k,f,fn){const s=structuredClone(stored.get(k)??f);const r=fn(s);if(failNextWrite){failNextWrite=false;throw Error('Simulated storage write failed')}stored.set(k,s);return r}},notify:message=>notices.push(message),confirm:()=>true,ckCall:async()=>({days:1,covered:0,campaigns:[],provisional:[]})});
 for(const f of ['campaign-core.js','campaigns.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
 const click=(act,val='')=>events.get('click')({target:{closest:()=>({dataset:{cb:act,val}})}});
 const submit=(kind,values,id='')=>events.get('submit')({preventDefault(){},target:{closest:()=>({dataset:{cbform:kind,id},values})}});
 const html=()=>root.innerHTML, state=()=>stored.get('campaign-builder').campaigns[0];
 await vm.runInContext('campaignPage()',ctx);assert.match(html(),/Campaign portfolio/);
 await click('new');assert.match(html(),/Create campaign/);
-await submit('new',{name:'Synthetic Campaign',clientId:'c1',sdrId:'s1',target:'10'});assert.equal(state().stage,'Onboarding');assert.match(html(),/Synthetic Campaign/);
+const newValues={name:'Synthetic Campaign',clientId:'c1',sdrId:'s1',target:'10'};
+failNextWrite=true;
+await submit('new',newValues);
+assert.equal(stored.has('campaign-builder'),false,'Failed transaction must not create records');
+assert.match(notices.at(-1),/Could not save: Simulated storage write failed/);
+assert.match(html(),/Create campaign/,'The create form remains visible after an aborted write');
+await submit('new',{...newValues,target:'0'});
+assert.match(notices.at(-1),/whole-number monthly target/);
+await submit('new',newValues);
+assert.equal(state().stage,'Onboarding');assert.match(html(),/Synthetic Campaign/);
+assert.match(state().id,/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+assert.equal(stored.get('campaign-builder').campaigns.length,1);
+assert.equal(state().clientId,'c1');assert.equal(state().sdrId,'s1');assert.equal(state().target,10);
 await submit('stage',{stage:'Live'});assert.equal(state().stage,'Onboarding');
 await click('tab','onboarding');assert.match(html(),/Client brief/);
 const today=new Date().toISOString().slice(0,10);
@@ -38,4 +52,4 @@ await click('cricketReport');assert.match(html(),/No mapped Cricket activity/);
 await vm.runInContext('campaignPage()',ctx);assert.match(html(),/Synthetic Campaign/);
 const catalog=await vm.runInContext('cbCatalog()',ctx);assert.equal(catalog[0].id,state().id);
 await click('back');assert.match(html(),/Campaign portfolio/);
-console.log('Campaign controller integration passed: all eight tabs, launch gating, local save and reopen, filtering, script, meeting attribution, finance, review and Cricket catalog.')
+console.log('Campaign controller integration (including missing randomUUID, aborted save, validation and retry) passed: all eight tabs, launch gating, local save and reopen, filtering, script, meeting attribution, finance, review and Cricket catalog.')

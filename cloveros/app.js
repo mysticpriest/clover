@@ -51,7 +51,7 @@ const $=s=>document.querySelector(s),icons=[
 'M6 2H3q-1 18 18 19v-5l-5-2-2 2q-5-2-6-6l2-2-2-6z']
 const I=(i,w=18)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>'
 const brand='<div class="row brand"><img src="./clover.svg" alt="" width="36" height="36"><div>Clover<span>OS</span></div></div>'
-const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;'),num=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>'$'+num(n),sum=(a,k)=>a.reduce((s,x)=>s+(+x[k]||0),0),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-'),today=iso(new Date()),uid=()=>crypto.randomUUID()
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;'),num=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>'$'+num(n),sum=(a,k)=>a.reduce((s,x)=>s+(+x[k]||0),0),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-'),today=iso(new Date()),uid=()=>CloverCampaign.uid()
 const blank=()=>({clients:[],team:[],logs:[],deals:[],costs:[]})
 function sample(){
 let x=blank()

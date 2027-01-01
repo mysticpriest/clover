@@ -35,6 +35,6 @@ vm.runInContext(fs.readFileSync('hubspot.js','utf8')+'\nthis.parse=hsParseCSV;th
 const contacts=ctx.normalize('contacts',ctx.parse('Record ID,First Name,Last Name,Email,Company Name\r\n123,Test,Contact,test@example.org,"Example, Inc."'))
 assert.equal(contacts[0].company,'Example, Inc.');assert.equal(contacts[0].name,'Test Contact');ctx.validateHub({contacts,deals:[]})
 const ui=fs.readFileSync('index.html','utf8')
-for(const m of ui.matchAll(/(?:src|href)="\.\/([^"]+)"/g))assert.ok(fs.existsSync(m[1]),'Missing relative asset '+m[1])
+for(const m of ui.matchAll(/(?:src|href)="\.\/([^"]+)"/g))assert.ok(fs.existsSync(m[1].split('?')[0]),'Missing relative asset '+m[1])
 for(const p of ['app.js','cricket.js','cricket-core.js','hubspot.js','storage.js'])assert.ok(!/fetch\(\s*['"]\/api\//.test(fs.readFileSync(p,'utf8')),'Backend dependency in '+p)
 console.log('Static Cricket validation, duplicate/overlap/empty-day replacement, stale and office isolation, mapping, rollback, reporting, shift coverage, HubSpot import and relative assets passed.')

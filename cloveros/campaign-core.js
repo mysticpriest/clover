@@ -6,7 +6,15 @@ const CloverCampaign=(()=>{
  const meetingStates=['Scheduled','Confirmed','Held','No-show','Cancelled'];
  const tasks=['Offer and qualification approved by client','Calling hours, timezone and exclusions agreed','Lead list quality and permission reviewed','SDR completed roleplay and objection handling','Calendar, dialer and handoff tested'];
  const blank=()=>({version:1,campaigns:[]});
- const uid=()=>crypto.randomUUID();
+ // randomUUID is a secure-context-only API; getRandomValues also works on HTTP.
+ const uid=()=>{
+  const c=globalThis.crypto;
+  if(!c||typeof c.getRandomValues!=='function')throw Error('This browser cannot generate a record ID. Open CloverOS in a current Chrome, Firefox or Safari browser.');
+  if(typeof c.randomUUID==='function'){try{return c.randomUUID()}catch{/* use random bytes instead */}}
+  const b=c.getRandomValues(new Uint8Array(16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;
+  const h=Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+  return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+ };
  const day=()=>new Date().toISOString().slice(0,10);
  const text=(v,max=3000)=>typeof v==='string'&&v.length<=max;
  const date=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
@@ -99,5 +107,5 @@ const CloverCampaign=(()=>{
   return periods.map(period=>({period,...stats(c,period,asOf)})).map(r=>({...r,met:r.qualified>=c.target,profitable:r.profit!==null&&r.profit>0,clientProfitable:r.clientReturn!==null&&r.clientReturn>0}));
  }
  function scriptDraft(c){return `OPENER\nHi [first name], this is [SDR] calling on behalf of [client]. Have I caught you at an okay time for 30 seconds?\n\nRELEVANCE\nWe work with ${c.icp.industries||'[target industry]'} teams who are dealing with ${c.icp.pain||'[verified pain point]'}. ${c.offer||'[approved offer]'}. Is improving that a priority for you right now?\n\nDISCOVERY\nWhat are you currently doing about [problem]? What would a successful outcome look like? ${c.qualification||'[qualification questions]'}\n\nPOSITIONING\n${c.positioning||'[approved differentiator or proof, no unsupported claims]'}\n\nOBJECTIONS\nNot interested: Understood. Is this not a priority, or is the timing off? Respect a clear no.\nAlready have a provider: Makes sense. What would have to improve to make a comparison worthwhile?\nSend info: Happy to. What would make it relevant to you? Confirm permission and channel.\n\nCTA\nIf it makes sense, would you be open to a short discussion with the team? Confirm date, time, timezone and contact details.\n\nHANDOFF\n${c.handoff||'[send invite, document qualification and confirm attendance]' }\nDo not promise results or claim proof that the client has not approved.`}
- return {blank,create,lead,validate,stages,signals,leadStates,meetingStates,tasks,score,mergeLeads,normalizeLead,readiness,transition,stats,consistency,scriptDraft,day,identities};
+ return {uid,blank,create,lead,validate,stages,signals,leadStates,meetingStates,tasks,score,mergeLeads,normalizeLead,readiness,transition,stats,consistency,scriptDraft,day,identities};
 })();
