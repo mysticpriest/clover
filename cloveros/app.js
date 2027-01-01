@@ -82,7 +82,7 @@ function go(i,r=false){page=i;riskOnly=r;render();window.scrollTo(0,0)}
 function render(){
 calc()
 $('aside').className=''
-$('aside').innerHTML=brand+'<nav>'+pages.map((p,i)=>(i===0||i===4?'<div class=cap>'+(i?'BUSINESS':'WORKSPACE')+'</div>':'')+'<button class="'+(i===page?'active':'')+'" onclick="go('+i+')">'+I(i)+p+'</button>').join('')+'<div class=cap>INTEGRATIONS</div><button onclick="hubPage()"><span style="color:#f67847">'+I(4)+'</span>HubSpot</button><button onclick="cricketPage()">'+I(3)+'Cricket</button></nav><div class=mode><button onclick="workspace()">'+I(15)+(demo?'Demo workspace':'Local workspace')+'</button></div><div class=profile><span class=avatar>CB</span><div><b>CloverB2B</b><small>Local workspace</small><a style="color:#d6edcf;font-size:12px" href="/">Back to website</a></div></div>'
+$('aside').innerHTML=brand+'<nav>'+pages.map((p,i)=>(i===0||i===4?'<div class=cap>'+(i?'BUSINESS':'WORKSPACE')+'</div>':'')+'<button class="'+(i===page?'active':'')+'" onclick="go('+i+')">'+I(i)+p+'</button>').join('')+'<div class=cap>CAMPAIGNS</div><button onclick="campaignPage()">'+I(12)+'Campaign Builder</button><div class=cap>INTEGRATIONS</div><button onclick="hubPage()"><span style="color:#f67847">'+I(4)+'</span>HubSpot</button><button onclick="cricketPage()">'+I(3)+'Cricket</button></nav><div class=mode><button onclick="workspace()">'+I(15)+(demo?'Demo workspace':'Local workspace')+'</button></div><div class=profile><span class=avatar>CB</span><div><b>CloverB2B</b><small>Local workspace</small><a style="color:#d6edcf;font-size:12px" href="/">Back to website</a></div></div>'
 let date=new Date(month+'-01T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})
 $('main').innerHTML='<div class="mobile between"><button onclick="document.querySelector(\'aside\').className=\'open\'">'+I(13)+'</button>'+brand.replace('class="row brand"','class="row brand" style="margin:0"')+'</div><header class=between><div><h1>'+pages[page]+'</h1><p>'+(demo?'Demo data · As of Dec 21, 2026':'CloverB2B · Local records on this browser')+'</p></div><div class=row><label class="btn date">'+I(6,16)+date+I(9,15)+'<input aria-label="Reporting month" type=month value="'+month+'" onclick="this.showPicker?.()" onchange="if(this.value){month=this.value;render()}"></label><button class=primary onclick="edit(\''+['logs','clients','team','logs','deals','costs'][page]+'\')">'+I(7,16)+['Log activity','Add client','Add SDR','Log activity','Add deal','Add expense'][page]+'</button></div></header>'+[overview,clientPage,teamPage,activity,pipeline,finance][page]()+'<div class=foot>Current contracts and salaries · Activity and expenses for '+date+'</div>'
 if(page===0&&!demo&&!Object.values(db).some(v=>Array.isArray(v)&&v.length)){const box=document.createElement('section');box.className='card between';box.style.marginBottom='18px';box.innerHTML='<div><h2>Open your existing workspace</h2><p class=note>Restore a CloverOS backup to load your records and Cricket history in this browser.</p></div><button class=primary onclick="workspace()">Import backup</button>';$('main').querySelector('header').after(box)}
@@ -144,7 +144,8 @@ if(id)Object.assign(o,x,{paid:x.paid||false});else db[k].push(x)
 if(['costs','logs'].includes(k))month=x.date.slice(0,7)
 finish('Saved')})
 if(k==='logs')$('select[name=client]').onchange=e=>{let r=by('clients',e.target.value).rep;if(r!=='none')$('select[name=rep]').value=r}
-if(id)$('#remove').onclick=()=>{
+if(id)$('#remove').onclick=async()=>{
+if(['clients','team'].includes(k)){try{let m=await cbGet();if(m.campaigns.some(c=>k==='clients'?c.clientId===id:c.sdrId===id))return $('#err').textContent='This record is linked to a campaign. Preserve the historical record or reassign the SDR in Campaign Builder.'}catch(e){return $('#err').textContent='Could not check campaign links. Retry.'}}
 if(k==='clients'&&db.logs.some(x=>x.client===id)||k==='team'&&[...db.logs,...db.clients].some(x=>x.rep===id))return $('#err').textContent='This record is still linked to activity or clients. Remove those links first.'
 if(confirm('Delete this entry?')){db[k]=db[k].filter(x=>x.id!==id);finish('Deleted')}}
 }
@@ -153,16 +154,16 @@ function workspace(){
 modal('Workspace','<p>'+(demo?'Demo records are fictional and remain separate from your real workspace.':'Live records are stored on this browser only. No account is required, no records are shared across browsers, and no secure server-side sign-in or roles are available in this static version.')+'</p><button type=button class=primary onclick="swap()">Switch to '+(demo?'local workspace':'demo')+'</button><button type=button onclick="backup()">Export '+(demo?'demo JSON':'complete workspace backup')+'</button>'+(!demo?'<label>Restore CloverOS backup<input type=file accept=".json,application/json" onchange="restore(this)"></label>':'')+'<p class=note>Do not store confidential records on a shared device. Export a backup before clearing browser data.</p>')}
 function swap(){demo=!demo;localStorage.setItem('clover-static-mode',demo?'demo':'live');load();dialog.close();go(0)}
 async function backup(){
- try{const data=demo?db:{schema:'cloveros.browser-backup',version:1,manual:db,cricket:await CloverLocal.get('cricket',CloverCricket.empty()),hubspot:await CloverLocal.get('hubspot',{deals:[],contacts:[]})};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='CloverOS-'+(demo?'demo-':'')+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}catch(e){notify('Could not export backup: '+e.message)}
+ try{const data=demo?db:{schema:'cloveros.browser-backup',version:1,manual:db,cricket:await CloverLocal.get('cricket',CloverCricket.empty()),hubspot:await CloverLocal.get('hubspot',{deals:[],contacts:[]}),campaigns:await cbGet('campaign-builder')};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='CloverOS-'+(demo?'demo-':'')+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}catch(e){notify('Could not export backup: '+e.message)}
 }
 async function restore(input){
  try{
  if(!input.files[0]||input.files[0].size>20*1024*1024)throw Error('Choose a backup smaller than 20 MiB.')
  const d=JSON.parse(await input.files[0].text()),full=d?.schema==='cloveros.browser-backup'&&d.version===1
  const data=validateManual(full?d.manual:d)
- if(full){CloverCricket.validateBackup(d.cricket);validateHubBackup(d.hubspot)}
- if(!confirm('Replace '+(full?'this browser’s manual records, Cricket analytics and HubSpot imports':'manual records only')+' with this backup?'))return
- if(full)await CloverLocal.replaceMany({cricket:d.cricket,hubspot:d.hubspot})
+ if(full){CloverCricket.validateBackup(d.cricket);validateHubBackup(d.hubspot);if(d.campaigns!==undefined)CB.validate(d.campaigns)}
+ if(!confirm('Replace '+(full?'this browser’s manual records, Cricket analytics and HubSpot imports'+(d.campaigns!==undefined?' and campaigns':' (existing campaigns are preserved)'):'manual records only')+' with this backup?'))return
+ if(full)await CloverLocal.replaceMany({cricket:d.cricket,hubspot:d.hubspot,...(d.campaigns!==undefined?{'campaign-builder':d.campaigns}:{})})
  db=data;finish('Backup restored')
  }catch(e){alert('Cannot restore backup: '+e.message)}
 }

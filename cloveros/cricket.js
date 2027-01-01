@@ -51,12 +51,12 @@ async function cricketPage(){
  $('aside').className=''
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.textContent.trim()==='Cricket'))
  $('main').innerHTML='<div class="mobile between"><button onclick="document.querySelector(\'aside\').className=\'open\'">'+I(13)+'</button>CloverOS</div><header class=between><div><h1>Cricket</h1><p>Independent analytics imports · UTC · Stored in this browser</p></div></header><div id=ckMain class=stack></div>'
- let box=$('#ckMain'),state=null,preview=null,snapshot=null,extra=[],tab='import',grain='day',report=null
+ let box=$('#ckMain'),state=null,preview=null,snapshot=null,extra=[],builderCampaigns=[],tab='import',grain='day',report=null
  const current=()=>box.isConnected&&ticket===ckPageSeq
  const real=()=>{try{return JSON.parse(localStorage.getItem('clover-live1'))||blank()}catch{return blank()}}
  const localCatalog=()=>{
  const b=real()
- return [...(b.team||[]).map(v=>({kind:'employees',id:v.id,name:v.name})),...(b.clients||[]).map(v=>({kind:'clients',id:v.id,name:v.name,target:v.target})),...extra]
+ return [...(b.team||[]).map(v=>({kind:'employees',id:v.id,name:v.name})),...(b.clients||[]).map(v=>({kind:'clients',id:v.id,name:v.name,target:v.target})),...builderCampaigns,...extra]
  }
  const catalog=()=>{let m=new Map((state?.catalog||[]).map(v=>[JSON.stringify([v.kind,v.id]),v]));for(const v of localCatalog())m.set(JSON.stringify([v.kind,v.id]),v);return [...m.values()]}
  let selection=new Map(),bound=false
@@ -68,7 +68,7 @@ async function cricketPage(){
  const history=()=>ckTable('Import history','Imported (UTC)|Source export (UTC)|Office|Start|End|Activity rows|Shift rows|Outbound|Meeting outcomes',(state.history||[]).map(h=>[h.imported,h.exported,h.office,h.start_day,h.end_day,h.rows_count,h.shifts_count,num(h.totals.outbound_calls),num(h.totals.meeting_outcomes)]))
  function mappingUi(list){
  const c=catalog()
- let result='<section class="card stack"><h2>Mapping directory</h2><p class=note>Choose existing CloverOS employees and clients. Unmapped identities stay separate. The list includes your real workspace records and previously registered records. Demo clients and SDRs are excluded. Create campaign records here with explicit client and optional target.</p><form id=ckCampaign class=stack><div class=pair><label>New Clover campaign<input name=name required maxlength=300 placeholder="Campaign name"></label><label>Clover client<select name=client><option value="">Unassigned</option>'+c.filter(v=>v.kind==='clients').map(v=>'<option value="'+esc(v.id)+'">'+esc(v.name)+'</option>').join('')+'</select></label></div><div class=between><label>Optional monthly target<input name=target type=number min=0 step=1></label><button type=submit>Create Clover campaign</button></div></form></section>'
+ let result='<section class="card stack"><h2>Mapping directory</h2><p class=note>Choose existing CloverOS employees and clients. Unmapped identities stay separate. The list includes your real workspace records and previously registered records. Campaign Builder campaigns appear here automatically. Demo campaigns, clients and SDRs are excluded. You may also create a mapping-only campaign.</p><form id=ckCampaign class=stack><div class=pair><label>New Clover campaign<input name=name required maxlength=300 placeholder="Campaign name"></label><label>Clover client<select name=client><option value="">Unassigned</option>'+c.filter(v=>v.kind==='clients').map(v=>'<option value="'+esc(v.id)+'">'+esc(v.name)+'</option>').join('')+'</select></label></div><div class=between><label>Optional monthly target<input name=target type=number min=0 step=1></label><button type=submit>Create Clover campaign</button></div></form></section>'
  const all=[...list];for(const k of ckTypes){
  const rows=all.filter(v=>v.kind===k)
  result+= '<section class="card stack"><h2>'+k[0].toUpperCase()+k.slice(1)+' · '+rows.length+'</h2>'+(rows.length?rows.map(v=>'<div class=between style="align-items:flex-start;flex-wrap:wrap;border-top:1px solid var(--b);padding-top:12px"><div style="min-width:180px;flex:1"><b>'+esc(v.name)+'</b><small>'+esc(v.id)+(k==='campaigns'?' · Source target '+(v.monthly_target??'—')+(v.client_id===null?' · No source client':''):'')+'</small></div><label style="min-width:180px;flex:1">CloverOS record<select data-map="'+esc(key(v))+'" '+(k==='employees'&&v.id==='unassigned'?'disabled':'')+'><option value="">Leave unmapped</option>'+c.filter(w=>w.kind===k).map(w=>'<option value="'+esc(w.id)+'" '+(selected(v)===w.id?'selected':'')+'>'+esc(w.name)+(k==='campaigns'?' · '+esc(c.find(x=>x.kind==='clients'&&x.id===w.client_id)?.name||'Unassigned'):'')+'</option>').join('')+'</select></label></div>').join(''):'<p class=note>No identities in this group.</p>')+'</section>'
@@ -122,5 +122,5 @@ async function cricketPage(){
  if($('#ckSave'))$('#ckSave').onclick=()=>action('map',{mappings:mappings(),catalog:localCatalog()})
  if($('#ckReport'))$('#ckReport').onsubmit=async e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target));grain=f.grain;$('#ckResults').innerHTML=ckMessage('Calculating report…');try{report=await ckCall('report',{from:f.from,to:f.to});if(current()&&tab==='reports')draw()}catch(e){if(current())$('#ckResults').innerHTML=ckMessage(e.message,true)}}
  }
- try{box.innerHTML=ckMessage('Loading Cricket integration…');await loadState()}catch(e){if(current())box.innerHTML=ckMessage(e.message,true)}
+ try{box.innerHTML=ckMessage('Loading Cricket integration…');builderCampaigns=await cbCatalog();await loadState()}catch(e){if(current())box.innerHTML=ckMessage(e.message,true)}
 }
