@@ -22,11 +22,12 @@ async function api(req,env,path){
  if(!env.DB||!env.CLOVER_ENCRYPTION_KEY)return fail('The secure connection store is unavailable.',503)
  const db=env.DB
  if(path==='disconnect'){
- await db.prepare('DELETE FROM hubspot_connections WHERE owner=?').bind(owner).run()
+ await db.batch([db.prepare('DELETE FROM hubspot_connections WHERE owner=?').bind(owner),db.prepare('DELETE FROM hubspot_sync_records WHERE owner=?').bind(owner),db.prepare('DELETE FROM hubspot_sync_sources WHERE owner=?').bind(owner),db.prepare('DELETE FROM hubspot_sync_settings WHERE owner=?').bind(owner)])
  return json({connected:false})
  }
  const saved=await db.prepare('SELECT sealed FROM hubspot_connections WHERE owner=?').bind(owner).first()
  if(path==='status')return json({connected:!!saved})
+ if(path.startsWith('sync-'))return hsSyncApi(req,env,member,path,saved)
  if(!['connect','deals','contacts','replace'].includes(path))return fail('Unknown action.')
  const input=await req.json()
  if(path==='connect'&&saved)return fail('Disconnect your existing account first.')
@@ -79,7 +80,7 @@ function privatePage(body,login=false){
 }
 function goTo(url,path){return new Response(null,{status:302,headers:{...secureHeaders,Location:new URL(path,url).href}})}
 function asset(body,type){return new Response(body,{headers:{...secureHeaders,'Content-Type':type}})}
-export default {async fetch(req,env){
+export default {async scheduled(controller,env){await hsScheduled(controller,env)},async fetch(req,env){
  const url=new URL(req.url),path=url.pathname
  // No fallback worker hostname: the route is the existing public apex.
  if(url.hostname!=='cloverb2b.online'||url.protocol!=='https:')return new Response('Not found',{status:404})
@@ -109,3 +110,4 @@ export default {async fetch(req,env){
  return new Response('Not found',{status:404,headers:secureHeaders})
  }catch{return fail('CloverOS could not process this request. Please try again.',503)}
 }}
+
