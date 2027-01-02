@@ -101,6 +101,7 @@ $('aside').innerHTML=brand+'<nav>'+pages.map((p,i)=>(i===0||i===4?'<div class=ca
 let date=new Date(month+'-01T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})
 $('main').innerHTML='<div class="mobile between"><button onclick="document.querySelector(\'aside\').className=\'open\'">'+I(13)+'</button>'+brand.replace('class="row brand"','class="row brand" style="margin:0"')+'</div><header class=between><div><h1>'+pages[page]+'</h1><p>'+(demo?'Demo data · As of Dec 21, 2026':'CloverB2B · Shared workspace')+'</p></div><div class=row><label class="btn date">'+I(6,16)+date+I(9,15)+'<input aria-label="Reporting month" type=month value="'+month+'" onclick="this.showPicker?.()" onchange="if(this.value){month=this.value;render()}"></label><button class=primary onclick="edit(\''+['logs','clients','team','logs','deals','costs'][page]+'\')">'+I(7,16)+['Log activity','Add client','Add SDR','Log activity','Add deal','Add expense'][page]+'</button></div></header>'+[overview,clientPage,teamPage,activity,pipeline,finance][page]()+'<div class=foot>Current contracts and salaries · Activity and expenses for '+date+'</div>'
 if(page<4)ckInline(['overview','clients','team','activity'][page])
+if(page!==3)hsInline(['overview','clients','team','activity','pipeline','finance'][page])
 }
 function stat(i,title,value,sub,k){
 let color=['#00966a','#397bea','#8955d5','#ed8a2b'][i],a=days.slice(0,elapsed).filter(d=>![0,6].includes(new Date(d+'T12:00').getDay())).slice(-12).map(d=>{let rows=logs.filter(x=>x.date===d);return k==='connections'?sum(rows,k)/(sum(rows,'dials')||1):sum(rows,k)})
@@ -192,9 +193,9 @@ function hubPage(){
  const ticket=++hsGeneration
  $('aside').className=''
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.textContent==='HubSpot'))
- $('main').innerHTML='<div class="mobile between"><button onclick="document.querySelector(\'aside\').className=\'open\'">'+I(13)+'</button>CloverOS</div><header class=between><div><h1>HubSpot</h1><p>Live deals and contacts · Read-only · Separate from demo and shared manual records</p></div><button onclick="go(4)">Shared pipeline '+I(8)+'</button></header><div class=stack id=hub></div>'
- let rows=[],next=null,connected=false,box=$('#hub')
- const setup=()=>'<section class="card stack" style="max-width:660px"><div class=row><span class=tile style="background:#ffede5;color:#da511b">'+I(4)+'</span><h2>Connect your HubSpot account</h2></div><p class=note>Use Clover’s own HubSpot account. CloverOS reads deals, pipeline stages and contacts. The company key is encrypted on the server. Only the workspace owner can change it.</p><ol style="padding-left:20px;line-height:1.8;margin:0"><li>Open HubSpot → Development → Keys → Service Keys. You may also find it under Settings → Integrations.</li><li>Create a key named CloverOS with only <code style="overflow-wrap:anywhere">crm.objects.deals.read</code> and <code style="overflow-wrap:anywhere">crm.objects.contacts.read</code>.</li><li>Paste it below. CloverOS saves the key after checking deal access. Replacement keys must pass both checks.</li></ol><form id=connect autocomplete=off><label>HubSpot service key<input type=password required minlength=10 maxlength=500 autocomplete=off placeholder="Paste service key" spellcheck=false></label><button class=primary>Verify and connect</button></form><p class=note>Never send your key in chat. Missing Service Keys? Check with your HubSpot administrator. <a href="https://developers.hubspot.com/changelog/service-keys" target="_blank" rel="noopener noreferrer">HubSpot guide ↗</a></p></section>'
+ $('main').innerHTML='<div class="mobile between"><button onclick="document.querySelector(\'aside\').className=\'open\'">'+I(13)+'</button>CloverOS</div><header class=between><div><h1>HubSpot</h1><p>CRM data and automatic synchronization · Read-only · Separate from manual records</p></div><button onclick="go(4)">Shared pipeline '+I(8)+'</button></header><div class=stack id=hub-auto></div><div class=stack id=hub style="margin-top:18px"></div>'
+ let rows=[],next=null,connected=false,box=$('#hub');hsSyncPanel($('#hub-auto'))
+ const setup=()=>'<section class="card stack" style="max-width:660px"><div class=row><span class=tile style="background:#ffede5;color:#da511b">'+I(4)+'</span><h2>Connect your HubSpot account</h2></div><p class=note>Use Clover’s own HubSpot account. CloverOS reads deals, contacts, companies, CRM owners and explicitly mapped custom objects. The company key is encrypted on the server. Only the workspace owner can change it.</p><ol style="padding-left:20px;line-height:1.8;margin:0"><li>Open HubSpot → Development → Keys → Service Keys. You may also find it under Settings → Integrations.</li><li>Create a key named CloverOS with only <code style="overflow-wrap:anywhere">crm.objects.deals.read</code> , <code>crm.objects.contacts.read</code>, <code>crm.objects.companies.read</code> and <code>crm.objects.owners.read</code>. For custom employee or payroll objects, add the applicable custom-object read scope only.</li><li>Paste it below. CloverOS saves the key after checking deal access. Replacement keys must pass both checks.</li></ol><form id=connect autocomplete=off><label>HubSpot service key<input type=password required minlength=10 maxlength=500 autocomplete=off placeholder="Paste service key" spellcheck=false></label><button class=primary>Verify and connect</button></form><p class=note>Never send your key in chat. Missing Service Keys? Check with your HubSpot administrator. <a href="https://developers.hubspot.com/changelog/service-keys" target="_blank" rel="noopener noreferrer">HubSpot guide ↗</a></p></section>'
  let tab='deals',query='',updating=false
  const actions=()=>'<div class="card between" style="flex-wrap:wrap"><div class=row><button id=deals class="'+(tab==='deals'?'active':'')+'">Deals</button><button id=contacts class="'+(tab==='contacts'?'active':'')+'">Contacts</button></div><div class=row style="flex-wrap:wrap"><button id=refresh>Refresh</button>'+ (person?.role==='owner'?'<button id=update>Update key</button><button class=danger id=unlink>Disconnect</button>':'')+'</div></div>'
  const search=()=>'<form id=lookup class=row style="flex-wrap:wrap"><input style="flex:1;min-width:160px;margin:0" type=search aria-label="Search HubSpot contacts" maxlength=180 placeholder="Search by name, email or phone" value="'+esc(query)+'"><button class=primary>Search</button>'+(query?'<button type=button id=clear>Clear</button>':'')+'</form>'
@@ -231,6 +232,7 @@ function hubPage(){
  if(ticket!==hsGeneration||!box.isConnected)return
  if(!response.ok)return show(result.error||'Unable to connect.')
  connected=result.connected
+ if(['connect','replace','disconnect'].includes(action))hsSyncPanel($('#hub-auto'))
  if(action==='status'&&connected)return run('deals')
  if(action==='replace'){tab='contacts';query='';updating=false}
  if(!connected||action==='connect'){tab='deals';updating=false;query=''}
@@ -242,5 +244,7 @@ function hubPage(){
  run('status')
 }
 /* CRICKET_UI */
+/* HUBSPOT_SYNC_UI */
 init()
 </script><script src="/cloveros/inspect.js"></script></html>
+
